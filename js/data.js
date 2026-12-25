@@ -451,6 +451,33 @@ export const EXERCISES = [
   "d": "Z12,10,26,24 Z112,10,26,24 Z12,66,26,24 Z112,66,26,24 o70,44 o78,44 o74,50 o82,51 o68,54 o76,57 o84,42 b26,24 r124,24 b124,78 r26,78 R31,26,66,43 D74,58,42,74"
  },
  {
+  "id": "E18",
+  "part": "E",
+  "nom": "Approcher, ralentir, reculer",
+  "theme": "Défense, cadrer le porteur, distance avec l'adversaire",
+  "joueurs": "Par deux, plusieurs couloirs côte à côte",
+  "terrain": "Couloirs d'environ 12 × 5 m",
+  "materiel": "1 ballon par paire, plots",
+  "deroulement": "1. L'attaquant conduit le ballon à vitesse modérée d'un bout à l'autre du couloir. Le défenseur vient à sa rencontre, ralentit à environ 1,5 m de lui, puis recule en gardant cette distance. Il ne prend pas le ballon.\n2. Même chose, mais l'attaquant change de rythme et de direction. Le défenseur s'adapte sans se laisser dépasser.\n3. Le défenseur peut prendre le ballon dès que l'attaquant le pousse trop loin devant lui.\nOn inverse les rôles à chaque passage.",
+  "facile": "L'attaquant marche ; couloir plus étroit.",
+  "dur": "Couloir plus large ; l'attaquant accélère quand il veut.",
+  "coaching": "Courir vite vers le porteur, puis faire de petits pas ; se tenir de profil, genoux fléchis ; regarder le ballon, pas les pieds de l'adversaire.",
+  "duree": "10-15 min",
+  "min": 15,
+  "age": [
+   8,
+   12
+  ],
+  "skills": [
+   "Défendre et récupérer le ballon"
+  ],
+  "gear": [
+   "Ballons",
+   "Plots ou assiettes"
+  ],
+  "d": "F15,12,120,32 F15,56,120,32 b24,28 o28,31 r126,28 R120,28,62,28 b46,72 o50,75 r68,72 D53,72,62,72 R74,72,116,72"
+ },
+ {
   "id": "A1",
   "part": "A",
   "nom": "Gardien + 1 contre 1 + gardien",
@@ -1464,6 +1491,101 @@ export const EXERCISES = [
   "d": "F12,16,126,68 L12,50,138,50 L54,16,54,84 L96,16,96,84 c54,26 c54,40 c54,60 c54,74 c96,26 c96,40 c96,60 c96,74 b24,33 o28,36 b24,67 b126,33 b126,67 r66,36 r78,56 P30,33,122,33 P30,36,122,63"
  },
  {
+  "id": "A38",
+  "part": "A",
+  "nom": "1 contre 1 : orienter vers le côté",
+  "theme": "Défense, duel, orienter le porteur, récupérer",
+  "joueurs": "Par deux, plusieurs terrains, changer souvent d'adversaire",
+  "terrain": "Environ 15 × 12 m, un petit but au centre de la ligne de fond et une porte de 2 m sur chaque côté",
+  "materiel": "Plots, petits buts, chasubles, ballons",
+  "deroulement": "Le défenseur passe le ballon à l'attaquant, puis sort à sa rencontre. L'attaquant marque 3 points dans le but central et 1 point s'il traverse une porte latérale en conduite. Le défenseur marque 2 points s'il récupère le ballon et le ramène derrière la ligne de départ de l'attaquant. Séries de 5 ballons, puis on inverse les rôles.",
+  "variantes": "Donner 1 point au défenseur s'il empêche tout but pendant 8 secondes ; laisser à l'attaquant le choix du moment de départ.",
+  "facile": "Terrain plus étroit pour aider le défenseur.",
+  "dur": "Terrain plus large, ou deux petits buts au fond.",
+  "coaching": "Fermer d'abord le chemin du but central ; placer son corps de profil pour diriger l'attaquant vers le côté ; attendre le bon moment, sans se jeter ni tacler au sol.",
+  "questions": "De quel côté veux-tu l'emmener ? À quel moment peux-tu prendre le ballon ?",
+  "duree": "15-20 min",
+  "min": 20,
+  "age": [
+   8,
+   12
+  ],
+  "skills": [
+   "Défendre et récupérer le ballon",
+   "Dribble, feintes et 1 contre 1"
+  ],
+  "gear": [
+   "Ballons",
+   "Plots ou assiettes",
+   "Chasubles",
+   "Petits buts"
+  ],
+  "d": "F20,14,110,72 g130,50,16,90 c88,14 c106,14 c88,86 c106,86 b34,50 o38,53 r84,46 D41,51,58,56,74,70,94,84 R84,52,80,62"
+ },
+ {
+  "id": "A39",
+  "part": "A",
+  "nom": "2 contre 2 : l'un presse, l'autre couvre",
+  "theme": "Défense, presser le porteur, couverture, communication",
+  "joueurs": "2 c 2, plusieurs terrains",
+  "terrain": "Environ 20 × 15 m, deux petits buts sur chaque ligne de fond",
+  "materiel": "4 petits buts ou plots, chasubles, ballons",
+  "deroulement": "Chaque paire défend ses deux petits buts. Le défenseur le plus proche va sur le porteur. L'autre se place en retrait, vers l'intérieur, pour couvrir son partenaire et surveiller le second attaquant. Dès que le ballon change de côté, les rôles s'inversent. Une paire qui récupère le ballon peut attaquer aussitôt. Séquences de 1 à 2 minutes, avec une pause égale.",
+  "variantes": "Un but marqué juste après une récupération vaut 2 points ; ajouter un joker qui joue avec les attaquants.",
+  "facile": "Terrain plus étroit ; un seul but par ligne.",
+  "dur": "Terrain plus large ; 3 c 3.",
+  "coaching": "Un seul joueur va sur le ballon ; celui qui couvre parle à son partenaire (« j'y vais », « je couvre ») ; rester à 3-4 m l'un de l'autre.",
+  "questions": "Qui va sur le ballon ? Où te places-tu si ton partenaire se fait dépasser ?",
+  "duree": "15-20 min",
+  "min": 20,
+  "age": [
+   8,
+   12
+  ],
+  "skills": [
+   "Défendre et récupérer le ballon"
+  ],
+  "nmin": 4,
+  "gear": [
+   "Ballons",
+   "Plots ou assiettes",
+   "Chasubles",
+   "Petits buts"
+  ],
+  "d": "F20,14,110,72 g20,30,12,270 g20,70,12,270 g130,30,12,90 g130,70,12,90 b58,34 o62,37 b54,70 r90,34 r104,56 R85,34,70,35 R100,53,90,46"
+ },
+ {
+  "id": "A40",
+  "part": "A",
+  "nom": "Fermer les passes : interception en zone centrale",
+  "theme": "Défense, intercepter une passe, coulisser ensemble",
+  "joueurs": "Groupes de 6 (2 attaquants dans chaque zone extérieure, 2 défenseurs au centre)",
+  "terrain": "Environ 18 × 12 m, divisé en 3 zones de 6 m",
+  "materiel": "Plots, chasubles, ballons",
+  "deroulement": "Les attaquants cherchent à faire passer le ballon au sol d'une zone extérieure à l'autre, à travers la zone centrale. Ils peuvent se faire 3 passes au maximum dans leur zone avant de jouer vers l'autre côté. Les deux défenseurs restent dans la zone centrale et se déplacent ensemble pour fermer les passages. Une interception vaut 1 point pour eux, une passe qui traverse vaut 1 point pour les attaquants. On change de défenseurs toutes les 90 secondes.",
+  "facile": "Terrain moins large ; 3 défenseurs.",
+  "dur": "Terrain plus large ; autoriser un attaquant à venir recevoir dans la zone centrale.",
+  "coaching": "Se déplacer pendant que le ballon roule, pas après ; rester proches l'un de l'autre pour fermer le passage du milieu ; regarder le porteur pour deviner sa passe.",
+  "questions": "Quel passage faut-il fermer en premier ? Qu'est-ce qui t'indique où la passe va partir ?",
+  "duree": "15 min",
+  "min": 15,
+  "age": [
+   8,
+   12
+  ],
+  "skills": [
+   "Défendre et récupérer le ballon",
+   "Passe et contrôle"
+  ],
+  "nmin": 6,
+  "gear": [
+   "Ballons",
+   "Plots ou assiettes",
+   "Chasubles"
+  ],
+  "d": "F12,14,126,72 Z54,14,42,72 b30,32 o34,35 b30,68 b120,32 b120,68 r75,38 r75,62 P36,36,114,66 R75,56,75,51"
+ },
+ {
   "id": "J1",
   "part": "J",
   "nom": "5 c 5 + 1 c 1 sur terrain annexe",
@@ -1829,6 +1951,35 @@ export const EXERCISES = [
    "Buts"
   ],
   "d": "F8,16,134,68 L42,16,42,84 L75,16,75,84 L108,16,108,84 g8,50,22,270 g142,50,22,90 k14,50 k136,50 b30,40 o34,43 b34,68 r58,54 r90,46 r120,54 D35,40,56,28,84,26 P84,28,72,60"
+ },
+ {
+  "id": "J15",
+  "part": "J",
+  "nom": "4 c 4 : récupérer le ballon tout de suite",
+  "theme": "Défense, réaction à la perte, presser ensemble",
+  "joueurs": "4 c 4, plusieurs terrains si besoin",
+  "terrain": "Environ 25 × 20 m, deux petits buts sur chaque ligne de fond",
+  "materiel": "4 petits buts, chasubles, ballons",
+  "deroulement": "Match libre. L'équipe qui perd le ballon essaie de le récupérer dans les 5 secondes, que l'entraîneur compte à voix haute. Un ballon récupéré dans ce délai vaut 1 point, un but vaut 1 point. Passé les 5 secondes, l'équipe se replace devant ses buts. Parties de 3 à 4 minutes, puis on change d'adversaire.",
+  "variantes": "Jouer avec deux grands buts et des gardiens ; 5 c 5 sur un terrain plus grand ; laisser 7 secondes.",
+  "coaching": "Le joueur le plus proche va sur le ballon, les autres ferment les passes ; tout le monde défend, tout le monde attaque ; prévoir des pauses, car le jeu est intense.",
+  "questions": "Que fais-tu dans la seconde où ton équipe perd le ballon ? Quand vaut-il mieux se replacer ?",
+  "duree": "15-20 min",
+  "min": 20,
+  "age": [
+   8,
+   12
+  ],
+  "skills": [
+   "Défendre et récupérer le ballon"
+  ],
+  "nmin": 8,
+  "gear": [
+   "Ballons",
+   "Chasubles",
+   "Petits buts"
+  ],
+  "d": "F12,12,126,76 g12,30,12,270 g12,70,12,270 g138,30,12,90 g138,70,12,90 r82,50 o86,53 b62,50 b76,26 b76,74 b40,50 r104,28 r104,72 r118,50 R67,50,75,50 R77,31,80,42 R77,69,80,58"
  },
  {
   "id": "V1",
