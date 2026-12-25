@@ -6,7 +6,7 @@ import zlib from 'zlib';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { DIAGRAMS } from './diagrams.mjs';
-import { THEMES, EXTRAS, themesOf, MIN_PLAYERS } from './themes.mjs';
+import { THEMES, EXTRAS, themesOf, MIN_PLAYERS, PARTS } from './themes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MD = path.resolve(ROOT, '../../Entrainements/exercices-8-12-ans.md');
@@ -38,8 +38,8 @@ const GEAR = [
 // Matériel évident quand la source n'en liste pas.
 const GEAR_DEFAULT = {
   E7: 'ballons, plots, chasubles', A11: 'ballons', J1: 'ballons, buts, petits buts, chasubles', J2: 'ballons, petits buts, chasubles',
-  J3: 'ballons, buts, chasubles', J4: 'ballons, petits buts, plots, chasubles', J5: 'ballons, buts, chasubles',
-  J6: 'ballons, buts, chasubles', V1: 'ballons, plots, chasubles', V2: 'cordes, ballons', V4: 'ballons',
+  J3: 'ballons, buts, chasubles', J4: 'ballons, buts, plots, chasubles', J5: 'ballons, buts, chasubles',
+  J6: 'ballons, buts, chasubles', V1: 'ballons, plots, chasubles', V2: 'plots, cordes, ballons', V4: 'ballons',
   V5: 'petites haies, cordes, échelle, plots', R1: 'ballons', R2: 'ballons, plots',
 };
 function ages(id, x) {
@@ -60,7 +60,7 @@ for (const m of md.matchAll(/^- \*\*(R\d)\. ([^*]+)\*\*(?: \(([^)]*)\))? : (.*?)
   blocks.push([m[1], m[2], `- **Source** : ${m[3] || 'proposition'} · **Déroulement** : ${m[4]}\n- **Durée** : ${m[5]}`]);
 
 for (const [id, nom, body] of blocks) {
-  const x = { id, part: id[0], nom: plain(nom).trim(), raw: body };
+  const x = { id, part: PARTS[id] || id[0], nom: plain(nom).trim(), raw: body };
   const hits = [...body.matchAll(KEY_RE)];
   hits.forEach((h, i) => {
     let v = tidy(body.slice(h.index + h[0].length, hits[i + 1]?.index ?? body.length));
@@ -88,7 +88,7 @@ for (const [id, nom, body] of blocks) {
 }
 for (const x of list) { const m = JSON.stringify(x).match(/FIFA|\bASF\b|\bSFV\b|\bFFF\b|J\+S|OFSPO|estimation|hors source|\bp\. ?\d/); if (m) throw new Error('Mention de source dans ' + x.id + ' : ' + m[0]); }
 const order = 'EAJVR';
-list.sort((a, b) => order.indexOf(a.part) - order.indexOf(b.part) || a.id.slice(1) - b.id.slice(1));
+list.sort((a, b) => order.indexOf(a.part) - order.indexOf(b.part) || order.indexOf(a.id[0]) - order.indexOf(b.id[0]) || a.id.slice(1) - b.id.slice(1));
 const ids = new Set(list.map(x => x.id));
 for (const k of Object.keys(DIAGRAMS)) if (!ids.has(k)) throw new Error('Schéma sans exercice : ' + k);
 
@@ -96,15 +96,15 @@ const TEMPLATES = [
   { id: 'S1', theme: 'Largeur et profondeur', titre: 'Se créer des occasions de but', cat: 'E', joueurs: 14, items: [
     ['E2', 10], ['E3', 10, '3 voleurs qui attendent leur tour'],
     ['A6', 20, '3 min libres, puis travail de la largeur et de la profondeur, puis 3 min sans arrêt en comptant les buts'],
-    ['V3', 20, 'Finir par une course par équipes de 3 sur 10 m'], ['J9', 20, '7 parties de 3 min'], ['R4', 10]] },
+    ['V3', 20, 'Finir par une course par équipes de 3 sur 10 m'], ['J9', 20, '7 parties de 3 min, un joueur par équipe au duel'], ['R4', 10]] },
   { id: 'S2', theme: 'Dribble, feintes et 1 contre 1', titre: 'Dribbler', cat: 'F', joueurs: 14, items: [
     ['E1', 20], ['A3', 20, '2 ateliers de 7, puis concours de 4 essais chacun'],
     ['E4', 20, '3 chasseurs, défi en moins de 2 min'], ['J1', 20, '7 parties de 3 min, avec 1 c 1 et 2 c 2 à côté'], ['R2', 10]] },
   { id: 'S3', theme: 'Passe et contrôle', titre: 'La passe : jeu, technique, jeu', cat: '', joueurs: 12, items: [
     ['E12', 15], ['A24', 15], ['J11', 20], ['', 20, 'Rotation des postes', 'Match libre'], ['R3', 5]] },
   { id: 'S4', titre: 'Quatre ateliers en rotation', cat: 'E', joueurs: 16, items: [
-    ['V5', 10, 'Atelier A'], ['E16', 10, 'Atelier A'], ['E17', 10, 'Atelier B'], ['V9', 10, 'Atelier B'],
-    ['A36', 20, 'Atelier C'], ['J12', 20, 'Atelier D, à 7 c 7']] },
+    ['V5', 10, 'Atelier A'], ['E16', 10, 'Atelier A'], ['A28', 10, 'Atelier B'], ['V9', 10, 'Atelier B'],
+    ['A36', 20, 'Atelier C'], ['J12', 20, 'Atelier D, à 6 c 6 ; 2 remplaçants par équipe, changement toutes les 5 min']] },
 ];
 for (const t of TEMPLATES) if (t.theme && !THEMES.includes(t.theme)) throw new Error('Thème du modèle : ' + t.theme);
 for (const t of TEMPLATES) for (const [e] of t.items) if (e && !ids.has(e)) throw new Error('Modèle : ' + e);

@@ -32,5 +32,8 @@ export function themesOf(id) {
 }
 
 // Nombre de joueurs à partir duquel l'exercice est réalisable tel quel (formes à effectif fixe seulement).
-export const MIN_PLAYERS = { E7: 6, E12: 8, A6: 10, A20: 8, A21: 10, A22: 10, A25: 6, A26: 8, J1: 12, J2: 12, J3: 12, J4: 8, J5: 14, J6: 16,
-  J7: 8, J8: 14, J9: 14, J10: 12, J11: 12, J12: 8, J13: 8, J14: 10, J15: 8, A39: 4, A40: 6 };
+export const MIN_PLAYERS = { E7: 12, E12: 8, A6: 10, A19: 6, A20: 8, A21: 10, A22: 10, A25: 6, A26: 8, J1: 10, J2: 12, J3: 12, J4: 16, J5: 14, J6: 16,
+  J7: 6, J8: 14, J9: 14, J10: 14, J11: 12, J12: 8, J13: 8, J14: 5, J15: 8, A37: 6, A39: 4, A40: 6 };
+
+// Fiches classées dans une autre partie que celle de leur numéro (numéro gardé pour les séances déjà enregistrées).
+export const PARTS = { J14: 'A' };

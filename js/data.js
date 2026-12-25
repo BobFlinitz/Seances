@@ -165,7 +165,7 @@ export const EXERCISES = [
   "part": "E",
   "nom": "4 c 2 en possession (le duo qui perd la balle va chasser)",
   "theme": "Conservation, pressing à deux",
-  "joueurs": "2 carrés de 4 attaquants + 2 défenseurs",
+  "joueurs": "12 joueurs, en 2 groupes de 6 (4 attaquants + 2 défenseurs par carré)",
   "terrain": "2 carrés d'environ 10 × 10 m",
   "deroulement": "Dans chaque carré, 4 joueurs se passent le ballon et 2 défenseurs tentent de le récupérer. Le duo responsable de la perte du ballon court dans l'autre carré pour défendre.",
   "facile": "Jouer à la main ; donner des « vies » supplémentaires.",
@@ -181,7 +181,7 @@ export const EXERCISES = [
    "Passe et contrôle",
    "Défendre et récupérer le ballon"
   ],
-  "nmin": 6,
+  "nmin": 12,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -247,10 +247,10 @@ export const EXERCISES = [
   "nom": "Traverser la zone défendue",
   "theme": "Conduite, éviter un défenseur, protection du ballon",
   "joueurs": "5-8 enfants, 1 à 3 défenseurs",
-  "terrain": "Environ 20 × 15 m : deux zones aux extrémités, une zone défendue au milieu",
-  "materiel": "1 ballon par enfant, assiettes (obstacles dans la zone centrale), 1 petit but pour le niveau 4",
-  "deroulement": "Au signal, les joueurs traversent la zone centrale en dribblant et arrêtent leur ballon dans la zone opposée. Progression :\n1. Zone centrale remplie d'assiettes à contourner, sans défenseur.\n2. Un défenseur (sans ballon) essaie de toucher les ballons ; s'il y arrive, il échange son rôle avec le porteur.\n3. Plusieurs défenseurs ; ils doivent prendre le ballon ou le sortir du terrain.\n4. Après la zone centrale, un deuxième défenseur attend devant un but : il faut le dribbler et marquer. Retour en slalom par la zone centrale.",
-  "variantes": "Pied gauche ou droit seulement ; en marche arrière ou de côté ; un tour complet autour d'une assiette ; feinte devant chaque assiette. Plus facile : peu d'obstacles. Plus dur : plus d'obstacles.",
+  "terrain": "Environ 20 × 15 m : deux zones aux extrémités, une zone défendue au milieu ; niveau 4 : environ 30 × 20 m, une seule zone de départ et 2 petits buts au fond",
+  "materiel": "1 ballon par enfant, assiettes (obstacles dans la zone centrale, slalom du retour), 2 petits buts pour le niveau 4",
+  "deroulement": "Au signal, les joueurs traversent la zone centrale en dribblant et arrêtent leur ballon dans la zone opposée. Progression :\n1. Zone centrale remplie d'assiettes à contourner, sans défenseur.\n2. Un défenseur (sans ballon) essaie de toucher les ballons ; s'il y arrive, il échange son rôle avec le porteur.\n3. Plusieurs défenseurs ; ils doivent prendre le ballon ou le sortir du terrain.\n4. Après le premier défenseur, un deuxième attend devant les buts : il faut le dribbler et marquer. Retour en slalom entre des assiettes, à l'extérieur du terrain.",
+  "variantes": "Pied gauche ou droit seulement ; en marche arrière ou de côté ; un tour complet autour d'une assiette ; feinte devant chaque assiette. Plus facile : peu d'obstacles ; au niveau 4, retour sans slalom. Plus dur : plus d'obstacles ; au niveau 4, un seul but au centre.",
   "duree": "10-15 min",
   "min": 15,
   "age": [
@@ -357,7 +357,7 @@ export const EXERCISES = [
   "terrain": "Environ 12 × 12-15 m, avec une zone de départ d'environ 3 m de chaque côté",
   "materiel": "Plots, 6-8 cerceaux pour la variante",
   "deroulement": "Les joueurs traversent le terrain d'un camp à l'autre sans se faire toucher et sans sortir des limites. Les deux chasseurs marquent 1 point par joueur touché ou sorti. Les joueurs touchés reviennent quand même à la traversée suivante. On joue 2 ou 3 traversées, puis une autre paire prend le rôle de chasseurs : la paire au plus gros total gagne. Avant chaque traversée, les chasseurs se replacent dans la moitié opposée.",
-  "variantes": "Disposer 6-8 cerceaux sur le terrain et obliger les joueurs à passer dans 1 ou 2 cerceaux avant d'atteindre l'autre camp ; traverser en conduite de balle.",
+  "variantes": "Disposer 6-8 cerceaux sur le terrain et obliger les joueurs à passer dans 1 ou 2 cerceaux avant d'atteindre l'autre camp.\nTraverser en conduite de balle.",
   "duree": "10 min",
   "min": 10,
   "age": [
@@ -382,7 +382,7 @@ export const EXERCISES = [
   "terrain": "Environ 10 × 12 m",
   "materiel": "2 coupelles au centre, plots",
   "deroulement": "Chaque joueur a un numéro, et chaque numéro existe dans les deux équipes. L'éducateur appelle un numéro : les deux joueurs concernés foncent vers le centre. On marque 1 point en ramenant une coupelle dans son camp le premier, ou en touchant l'adversaire pendant qu'il porte la coupelle. Une zone devant chaque camp est interdite au défenseur.",
-  "variantes": "Changer les numéros pour varier les adversaires ; appeler deux numéros ; remplacer la coupelle par un ballon à ramener en conduite.",
+  "variantes": "Changer les numéros pour varier les adversaires.\nAppeler deux numéros ; remplacer la coupelle par un ballon à ramener en conduite.",
   "duree": "10 min",
   "min": 10,
   "age": [
@@ -404,9 +404,9 @@ export const EXERCISES = [
   "theme": "Réaction, vitesse, prise d'information",
   "joueurs": "2 équipes en duels",
   "terrain": "Environ 12 × 12 m",
-  "materiel": "Piquets ou plots jaunes et rouges, cerceaux de départ, coupelles de couleur",
-  "deroulement": "Un joueur de chaque équipe avance en trottinant vers un carré central. Quand l'éducateur annonce une couleur, les deux joueurs sprintent toucher le piquet de cette couleur, puis reviennent dans leur cerceau. Le premier revenu marque 1 point pour lui et son équipe.",
-  "variantes": "Annoncer les deux couleurs, à toucher dans l'ordre ; donner le signal visuellement (montrer une coupelle jaune ou rouge) ; jouer « croisé », en allant toucher le piquet de la bonne couleur situé de l'autre côté.",
+  "materiel": "Piquets ou plots jaunes et rouges, 2 cerceaux d'arrivée au centre, coupelles de couleur",
+  "deroulement": "Un joueur de chaque équipe avance en trottinant vers un carré central. Quand l'éducateur annonce une couleur, les deux joueurs sprintent toucher le piquet de cette couleur, puis rejoignent leur cerceau. Le premier arrivé marque 1 point pour lui et son équipe.",
+  "variantes": "Annoncer les deux couleurs ; donner le signal visuellement (montrer une coupelle jaune ou rouge) ; jouer « croisé », en allant toucher le piquet de la bonne couleur situé de l'autre côté.",
   "duree": "10 min",
   "min": 10,
   "age": [
@@ -421,7 +421,7 @@ export const EXERCISES = [
    "Cerceaux",
    "Piquets"
   ],
-  "d": "F20,8,110,84 Z60,34,30,32 h34,50 h116,50 b66,50 r84,50 c44,18 c106,18 c44,82 c106,82 R66,46,48,22 R84,46,102,22"
+  "d": "F16,8,118,84 L24,28,24,72 c24,28 c24,72 b18,42 r18,58 Z50,36,22,28 c60,12 c60,88 c122,12 c122,88 h90,42 h90,58 R23,43,56,45 R23,57,56,55 R62,44,92,26,119,15 R119,18,108,32,95,40 R62,56,92,74,119,85 R119,82,108,68,95,60"
  },
  {
   "id": "E17",
@@ -619,11 +619,11 @@ export const EXERCISES = [
   "part": "A",
   "nom": "4 contre 4 + 2 jokers : largeur et profondeur",
   "theme": "Largeur et profondeur, jeu collectif",
-  "joueurs": "4 c 4 + 2 jokers qui jouent toujours avec l'équipe qui a le ballon",
+  "joueurs": "4 c 4 (gardien compris dans les 4) + 2 jokers qui jouent toujours avec l'équipe qui a le ballon",
   "terrain": "Environ 20 × 30 m",
   "materiel": "Buts enfants, chasubles, assiettes",
   "deroulement": "Avec le ballon, l'équipe s'écarte : des joueurs sur les côtés et un attaquant en profondeur. À la perte du ballon, l'équipe se resserre pour presser ensemble. Pause de discussion après 5 min.",
-  "variantes": "3 c 3 + 2 ; 3 c 3 + 3 ; limiter les touches ou le temps d'attaque ; changer les dimensions.",
+  "variantes": "Plus facile, 3 jokers ; plus dur, 1 seul joker ; 3 c 3 + 2 ; 3 c 3 + 3 ; limiter les touches ou le temps d'attaque ; changer les dimensions.",
   "duree": "20-25 min",
   "min": 25,
   "age": [
@@ -640,7 +640,7 @@ export const EXERCISES = [
    "Chasubles",
    "Buts"
   ],
-  "d": "F12,12,126,76 g12,50,22,270 g138,50,22,90 b32,50 o36,53 b56,20 b56,80 b112,48 r60,42 r76,62 r92,36 r118,58 j74,26 j88,76 R56,24,72,16 P36,48,71,29"
+  "d": "F12,12,126,76 g12,50,22,270 g138,50,22,90 k18,50 k132,50 b42,50 o46,53 b62,20 b66,82 r60,62 r82,56 r108,36 j74,30 j94,72 R66,18,84,14,104,18 P46,48,71,32"
  },
  {
   "id": "A7",
@@ -753,7 +753,7 @@ export const EXERCISES = [
   "theme": "Réception, passe, rapidité",
   "joueurs": "1 au centre, 3 passeurs en triangle",
   "deroulement": "Le joueur central reçoit les passes des trois passeurs et doit les renvoyer le plus vite et le plus proprement possible.",
-  "variantes": "Pied fort, pied faible, tête, volée ; avec ou sans contrôle.",
+  "variantes": "Pied fort, pied faible, volée ; avec ou sans contrôle.",
   "duree": "10 min (rotation toutes les 45-60 s)",
   "min": 10,
   "age": [
@@ -803,10 +803,10 @@ export const EXERCISES = [
   "nom": "1 contre 1 sur deux buts latéraux (départ simultané)",
   "theme": "Marquer des buts, conclure vite, deux pieds",
   "joueurs": "Par deux (attaquant et défenseur), plusieurs ateliers",
-  "terrain": "Environ 10 × 7 m, une zone de marquage au milieu, un petit but (1-2 m) à gauche et un à droite",
+  "terrain": "Environ 10 × 7 m, un petit but (1-2 m) au milieu de chaque petit côté, une petite zone de 4 plots juste devant le départ de l'attaquant",
   "materiel": "1 ballon, 2 petits buts, assiettes",
-  "deroulement": "Les deux enfants partent en même temps. Dès que l'attaquant a dépassé la zone marquée, il peut tirer dans le but de gauche ou de droite. L'action s'arrête sur un but ou une sortie. Après 5 essais, on inverse les rôles.",
-  "variantes": "Temps limité à 1 minute par série.",
+  "deroulement": "Les deux enfants partent en même temps, l'un en face de l'autre, du milieu des deux grands côtés. Dès que l'attaquant a dépassé la zone de plots placée devant lui, il peut tirer dans le but de gauche ou de droite. L'action s'arrête sur un but ou une sortie. Temps limité à 1 minute. Après 5 essais, on inverse les rôles.",
+  "variantes": "Plus dur, éloigner la zone de plots du départ de l'attaquant.",
   "coaching": "Chercher la conclusion avec détermination ; utiliser le pied le plus adapté au côté choisi.",
   "duree": "10 min",
   "min": 10,
@@ -823,19 +823,19 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Petits buts"
   ],
-  "d": "F30,12,90,76 Z30,40,90,20 g30,24,14,270 g120,24,14,90 b75,82 o79,79 r75,18 D76,77,70,54,62,36 P60,34,32,25 R75,23,74,36"
+  "d": "F35,16,80,56 g35,44,13,270 g115,44,13,90 c69,71 c81,71 c69,61 c81,61 b75,80 o79,77 r75,10 D76,74,76,60,70,50,64,47 P61,46,37,44 R75,15,76,28,72,40"
  },
  {
   "id": "A14",
   "part": "A",
-  "nom": "1 contre 1 en poursuite",
-  "theme": "Dribbler vers l'avant avec courage, conclure sous pression",
+  "nom": "1 contre 1 face à face sur quatre petits buts",
+  "theme": "Dribbler vers l'avant avec courage, conclure, deux pieds",
   "joueurs": "Par deux",
-  "terrain": "Environ 10 × 7 m, 2 petits buts",
-  "materiel": "1 ballon, 2 petits buts, assiettes",
-  "deroulement": "L'attaquant part avec le ballon, le défenseur part en même temps mais derrière lui et lui court après. L'attaquant doit marquer à gauche ou à droite avant d'être rattrapé. 5 essais puis changement de rôle.",
-  "variantes": "Rapprocher ou éloigner le point de départ du défenseur.",
-  "coaching": "Ne pas se retourner, accélérer vers le but, tirer dès que possible.",
+  "terrain": "Environ 14 × 10 m (14 m de large), 2 petits buts (1-2 m) sur chaque ligne de fond",
+  "materiel": "1 ballon, 4 petits buts, assiettes",
+  "deroulement": "L'attaquant part avec le ballon entre ses deux buts. Le défenseur part en même temps de la ligne d'en face et vient à sa rencontre. L'attaquant essaie de marquer dans le but de gauche ou dans celui de droite de la ligne adverse. L'action s'arrête sur un but ou une sortie. Temps limité à 1 minute. Après 5 essais, on inverse les rôles.",
+  "variantes": "Plus facile, écarter les deux buts de chaque ligne ; plus dur, les rapprocher du centre.",
+  "coaching": "Dribbler vers l'avant avec courage, puis changer de direction pour attaquer le but le moins protégé ; conclure dès que possible, du pied le plus adapté.",
   "duree": "10 min",
   "min": 10,
   "age": [
@@ -851,7 +851,7 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Petits buts"
   ],
-  "d": "F30,12,90,76 g30,28,14,270 g120,28,14,90 b75,62 o75,56 r75,80 D75,54,84,42 P86,40,118,29 R75,75,80,50"
+  "d": "F26,14,98,70 g48,14,13,0 g102,14,13,0 g48,84,13,180 g102,84,13,180 b75,88 o79,85 r75,10 D77,81,70,70,80,58,68,46 P66,43,50,16 R75,15,76,28,73,39"
  },
  {
   "id": "A15",
@@ -859,10 +859,10 @@ export const EXERCISES = [
   "nom": "1 contre 1 sur un grand et deux petits buts, puis un but chacun",
   "theme": "Duel, choix du but, attaque / défense",
   "joueurs": "Par deux, changer souvent d'adversaire",
-  "terrain": "Environ 10 × 7 m",
-  "materiel": "1 ballon ; niveau 3 : 1 but plus large au centre et 2 petits buts sur les côtés ; niveau 4 : 1 petit but pour chacun",
-  "deroulement": "Niveau 3, l'attaquant choisit entre le grand but central et les deux petits buts latéraux. Niveau 4, vrai duel : chacun attaque le but de l'autre. Séries de 1 minute, 5 essais puis on inverse.",
-  "variantes": "Plus facile, revenir au 1 c 1 sur 3 buts ; plus dur, buts plus petits.",
+  "terrain": "Niveau 3 : environ 14 × 10 m (14 m de large) ; niveau 4 : environ 10 × 7 m",
+  "materiel": "1 ballon ; niveau 3 : 2 petits buts (1-2 m), un au centre de chaque ligne de fond, et 8 plots pour faire deux portes plus petites sur chaque ligne de fond ; niveau 4 : 1 petit but pour chacun",
+  "deroulement": "Niveau 3, les deux joueurs partent de lignes opposées ; l'attaquant choisit entre le but central et les deux portes de plots de la ligne adverse. Niveau 4, vrai duel : chacun attaque le but de l'autre. L'action s'arrête sur un but ou une sortie. Temps limité à 1 minute. Après 5 essais, on inverse.",
+  "variantes": "Niveau 3, plus facile avec les portes près des coins, plus dur avec les portes près du but central. Niveau 4, plus facile en revenant au 1 c 1 sur 3 buts, plus dur avec des buts plus petits.",
   "coaching": "Dribbler vers l'avant avec courage ; en défense, rester entre l'adversaire et son but.",
   "duree": "10-15 min",
   "min": 15,
@@ -877,20 +877,20 @@ export const EXERCISES = [
   ],
   "gear": [
    "Ballons",
-   "Buts",
+   "Plots ou assiettes",
    "Petits buts"
   ],
-  "d": "F35,14,80,72 g75,14,24,0 g47,14,10,0 g103,14,10,0 b75,78 o79,75 r75,38 D77,72,92,46,100,30 P101,28,103,15"
+  "d": "F26,14,98,70 g75,14,15,0 g75,84,15,180 c36,14 c44,14 c106,14 c114,14 c36,84 c44,84 c106,84 c114,84 b90,88 o94,85 r90,10 D91,81,82,68,72,56,60,46 P58,43,41,16 R88,15,80,30,70,42"
  },
  {
   "id": "A16",
   "part": "A",
   "nom": "Gardien + 1 contre gardien + 1 : avec joueurs extérieurs, jokers, buts variables",
   "theme": "Marquer des buts en supériorité numérique",
-  "joueurs": "2 c 2 (dont 1 gardien de chaque côté) + 1 à 3 joueurs extérieurs ou jokers",
+  "joueurs": "2 c 2 (dont 1 gardien de chaque côté) ; niveau 2 : + 2 joueurs extérieurs par équipe, soit 8 joueurs ; niveau 3 : + 1 joker",
   "terrain": "Environ 15 × 10 m, buts de 5 m",
   "materiel": "Buts, ballons, assiettes, chasubles",
-  "deroulement": "Base (niveau 1) : sur sa moitié de terrain, seul le gardien a le droit de défendre, donc l'équipe qui attaque est toujours à 2 c 1. Ensuite :\n- niveau 2 : deux joueurs extérieurs placés sur les côtés aident l'équipe qui attaque ;\n- niveau 3 : un joker sur le terrain joue toujours avec l'équipe qui a le ballon ;\n- niveau 4 : on change la taille des buts pour obliger à construire un jeu habile.",
+  "deroulement": "Base (niveau 1) : sur sa moitié de terrain, seul le gardien a le droit de défendre, donc l'équipe qui attaque est toujours à 2 c 1. Ensuite :\n- niveau 2 : chaque équipe a deux joueurs extérieurs, un de chaque côté du terrain, qui l'aident quand elle attaque ;\n- niveau 3 : un joker sur le terrain joue toujours avec l'équipe qui a le ballon ;\n- niveau 4 : on change la taille des buts pour obliger à construire un jeu habile.",
   "variantes": "Plus dur, le gardien ne défend que dans son tiers ; joueurs extérieurs placés derrière la ligne de fond. Plus facile : joueurs extérieurs utilisés comme jokers ; 3 jokers au lieu d'1.",
   "coaching": "Les attaquants concluent-ils avec conviction ? Le gardien participe-t-il au jeu ?",
   "duree": "15 min",
@@ -909,7 +909,7 @@ export const EXERCISES = [
    "Chasubles",
    "Buts"
   ],
-  "d": "F25,18,100,64 g25,50,24,270 g125,50,24,90 L75,18,75,82 k32,50 b58,42 o36,53 r96,56 k118,50 j75,10 j75,90 P36,48,73,14 P79,12,96,34 R60,38,98,34"
+  "d": "F25,20,100,60 g25,50,24,270 g125,50,24,90 L75,20,75,80 k32,50 o36,53 b60,40 r84,58 k118,50 b100,12 b100,88 r50,12 r50,88 P37,48,56,42 P64,38,96,15 R64,44,84,40,102,46"
  },
  {
   "id": "A17",
@@ -946,9 +946,9 @@ export const EXERCISES = [
   "nom": "Passes avec un intercepteur au milieu",
   "theme": "Préparer des buts ensemble, se démarquer, passe à ras de terre",
   "joueurs": "Groupes de 3-5 (2 ou 3 passeurs + 1 intercepteur)",
-  "terrain": "Environ 15 × 10 m, triangle de 3-5 m de côté",
+  "terrain": "Environ 15 × 10 m, triangle de 3-5 m de côté ; niveau 4 : un triangle de 4 m de côté à l'intérieur d'un triangle de 7 m",
   "materiel": "Assiettes, chasubles, ballons",
-  "deroulement": "Progression :\n1. À deux, se faire 3 passes sans que l'intercepteur, placé sur la ligne entre eux, coupe la passe.\n2. Même chose, mais chaque passeur reste dans sa zone.\n3. À trois, autour d'un triangle : 5 passes sans interception.\n4. À trois, sur deux triangles.\nL'intercepteur qui récupère le ballon échange sa place avec l'auteur de la passe, ou on change d'intercepteur toutes les 1-2 minutes.",
+  "deroulement": "Progression :\n1. À deux, se faire 3 passes sans que l'intercepteur, placé sur la ligne entre eux, coupe la passe.\n2. Même chose, mais chaque passeur reste dans sa zone.\n3. À trois, autour d'un triangle : 5 passes sans interception.\n4. À trois, entre le petit et le grand triangle : 5 passes sans que l'intercepteur, dans le petit triangle, coupe le ballon.\nL'intercepteur qui récupère le ballon échange sa place avec l'auteur de la passe, ou on change d'intercepteur toutes les 1-2 minutes.",
   "variantes": "Plus facile, triangle plus grand ou passes à la main ; plus dur, triangle plus petit, 1 ou 2 touches au maximum.",
   "coaching": "Se démarquer : si l'intercepteur se place entre toi et le porteur, la ligne de passe est fermée ; déplace-toi pour sortir de cette ligne et redevenir visible du porteur. Objectif : 5 à 10 passes d'affilée.",
   "duree": "20 min",
@@ -973,11 +973,11 @@ export const EXERCISES = [
   "part": "A",
   "nom": "3 contre 1 + 2 (deux défenseurs retardés)",
   "theme": "Attaquer en supériorité numérique sous pression du temps",
-  "joueurs": "4-6 par atelier",
-  "terrain": "Environ 15 × 10 m, tir depuis la ligne médiane",
-  "materiel": "4 petits buts, chasubles, ballons",
-  "deroulement": "Trois attaquants affrontent un défenseur. Deux autres défenseurs, placés derrière, entrent en jeu dès la première touche de balle de l'attaquant. Fin de l'action sur un but ou une sortie. 6 essais : plus de 3 buts, on durcit ; moins de 3, on simplifie.",
-  "variantes": "Plus facile, les défenseurs retardés n'entrent qu'après la première passe ; plus dur, ils partent plus près des attaquants.",
+  "joueurs": "6 par atelier : 3 attaquants, 1 défenseur et 2 défenseurs retardés",
+  "terrain": "Environ 20 × 10 m avec une ligne médiane, 2 petits buts sur chaque ligne de fond",
+  "materiel": "4 petits buts, chasubles, 4-6 ballons",
+  "deroulement": "Trois attaquants partent de leur ligne de fond et affrontent un défenseur placé à la ligne médiane. Deux autres défenseurs entrent en jeu dès la première touche de balle de l'attaquant : l'un part 3 m derrière lui, l'autre à 5 m sur le côté du terrain. On peut tirer à partir de la ligne médiane. Fin de l'action sur un but ou une sortie. 6 essais : plus de 3 buts, on durcit ; moins de 3, on simplifie.",
+  "variantes": "Plus facile, les défenseurs retardés n'entrent qu'après la première passe ; plus dur, ils partent plus en avant.",
   "coaching": "Dribbler vers l'avant avec courage, puis passer au bon moment ; jouer vite avant que les renforts arrivent.",
   "duree": "15 min",
   "min": 15,
@@ -989,21 +989,22 @@ export const EXERCISES = [
    "Se démarquer et jouer en supériorité",
    "Marquer des buts"
   ],
+  "nmin": 6,
   "gear": [
    "Ballons",
    "Chasubles",
    "Petits buts"
   ],
-  "d": "F12,16,126,68 g138,34,12,90 g138,66,12,90 g12,34,12,270 g12,66,12,270 b32,28 b28,50 o32,53 b32,72 r80,50 r14,42 r14,58 D33,50,64,48 P66,46,100,30 R18,42,24,44 R36,28,98,27"
+  "d": "F24,10,120,62 L84,10,84,72 g24,28,11,270 g24,54,11,270 g144,28,11,90 g144,54,11,90 b30,41 o34,44 b34,62 b58,24 r92,42 r9,41 r44,92 D35,40,50,42,66,42 P68,40,90,28 R62,22,92,24 P94,26,142,28 R13,41,24,41 R46,87,56,70"
  },
  {
   "id": "A20",
   "part": "A",
   "nom": "2 + 2 contre 2 + 2 avec joueurs extérieurs",
   "theme": "Préparer des buts ensemble, largeur et profondeur",
-  "joueurs": "2 c 2 sur le terrain + 2 joueurs extérieurs par équipe (4-6 enfants par atelier)",
-  "terrain": "Environ 20 × 15 m, buts enfants",
-  "materiel": "Buts, chasubles, ballons, assiettes",
+  "joueurs": "8 par atelier : 2 c 2 sur le terrain + 2 joueurs extérieurs par équipe, un de chaque côté du terrain",
+  "terrain": "Environ 20 × 15 m, 2 petits buts sur chaque ligne de fond, sans gardien",
+  "materiel": "4 petits buts, chasubles, 4-6 ballons, assiettes",
   "deroulement": "2 c 2 au centre ; chaque équipe peut s'appuyer sur ses joueurs extérieurs, limités à 2 touches. Aux arrêts de jeu, expliquer le principe largeur et profondeur : avec le ballon, l'équipe s'écarte (des joueurs sur les côtés, un en profondeur) ; à la perte, elle se resserre et tout le monde presse le porteur.",
   "variantes": "Les joueurs extérieurs ne défendent que dans une moitié. Plus facile : 3 touches pour les extérieurs ; plus dur : jeu direct seulement.",
   "coaching": "L'équipe utilise-t-elle toute la largeur et la profondeur ?",
@@ -1022,20 +1023,20 @@ export const EXERCISES = [
    "Ballons",
    "Plots ou assiettes",
    "Chasubles",
-   "Buts"
+   "Petits buts"
   ],
-  "d": "F18,18,114,64 g18,50,22,270 g132,50,22,90 b52,42 o56,45 b86,58 r66,60 r98,40 b56,10 b98,10 r56,90 r98,90 P56,40,95,13 R88,54,112,36 P100,14,112,32"
+  "d": "F32,16,90,68 g32,34,12,270 g32,66,12,270 g122,34,12,90 g122,66,12,90 b46,40 o50,43 b82,58 r66,34 r104,44 b56,9 b56,91 r98,9 r98,91 P47,46,55,86 P60,88,79,62 D87,58,96,64,108,63 P110,64,120,66"
  },
  {
   "id": "A21",
   "part": "A",
   "nom": "3 + 2 contre 3 + 2 avec échange de place",
   "theme": "Jeu collectif, se démarquer, rôle actif du gardien",
-  "joueurs": "3 c 3 + 2 joueurs extérieurs par équipe",
-  "terrain": "Environ 25 × 20 m, buts avec gardien",
+  "joueurs": "10 par terrain : 3 c 3 (gardien compris dans les 3) + 2 joueurs extérieurs par équipe, un de chaque côté du terrain",
+  "terrain": "Environ 20 × 15 m, buts avec gardien",
   "materiel": "Buts, chasubles, ballons, assiettes",
   "deroulement": "Quand un joueur extérieur reçoit le ballon, il entre sur le terrain avec, et le passeur prend sa place à l'extérieur. Tout le monde tourne ainsi entre l'intérieur et l'extérieur.",
-  "variantes": "Déplacer la position des joueurs extérieurs (par ex. à mi-hauteur, côté défense). Plus dur : quand le gardien a le ballon, il entre en dribblant et celui qui lui a passé le ballon devient gardien.",
+  "variantes": "Déplacer la position des joueurs extérieurs (par ex. dans la moitié défensive). Plus facile : 2 petits buts sur chaque ligne de fond, sans gardien. Plus dur : quand le gardien a le ballon, il entre en dribblant et celui qui lui a passé le ballon devient gardien.",
   "coaching": "Construire en largeur et en profondeur ; le gardien participe-t-il ?",
   "duree": "15 min",
   "min": 15,
@@ -1054,17 +1055,17 @@ export const EXERCISES = [
    "Chasubles",
    "Buts"
   ],
-  "d": "F18,18,114,64 g18,50,22,270 g132,50,22,90 k24,50 k126,50 b48,34 b56,66 o60,63 b88,48 r70,50 r100,34 r104,64 b75,10 b112,10 r40,90 r75,90 P60,62,75,15 R56,62,72,20 D77,14,92,30"
+  "d": "F32,16,90,68 g32,50,20,270 g122,50,20,90 k38,50 k116,50 b58,42 o62,45 b92,32 r76,36 r96,62 b86,91 b98,9 r54,9 r54,91 P62,48,82,87 R56,47,60,68,76,86 D91,89,104,80,108,68"
  },
  {
   "id": "A22",
   "part": "A",
   "nom": "3 contre 3 + 4 jokers",
   "theme": "Tout le monde participe à l'attaque, se démarquer",
-  "joueurs": "3 c 3 + 4 jokers (2 sur le terrain, 2 à l'extérieur)",
-  "terrain": "Environ 30 × 20 m, buts enfants",
-  "materiel": "Buts, chasubles, ballons, assiettes",
-  "deroulement": "Les jokers jouent toujours avec l'équipe qui a le ballon, ce qui crée une forte supériorité. Les jokers extérieurs ont droit à 2 touches. Aux arrêts, rappeler le principe : se démarquer, c'est sortir de la ligne de passe couverte par le défenseur pour être visible du porteur.",
+  "joueurs": "3 c 3 + 4 jokers (2 sur le terrain, 2 sur les lignes de fond), soit 10 joueurs",
+  "terrain": "Environ 30 × 20 m, 2 petits buts sur chaque ligne de fond, sans gardien",
+  "materiel": "4 petits buts, chasubles, ballons, assiettes",
+  "deroulement": "Les jokers jouent toujours avec l'équipe qui a le ballon, ce qui crée une forte supériorité. Les jokers extérieurs se placent sur chaque ligne de fond, entre les deux petits buts, et ont droit à 2 touches. Aux arrêts, rappeler le principe : se démarquer, c'est sortir de la ligne de passe couverte par le défenseur pour être visible du porteur.",
   "variantes": "Plus facile, 3 touches pour les extérieurs ; plus dur, jeu direct seulement.",
   "coaching": "Tous les enfants se proposent-ils dans l'attaque ?",
   "duree": "15-20 min",
@@ -1081,9 +1082,9 @@ export const EXERCISES = [
    "Ballons",
    "Plots ou assiettes",
    "Chasubles",
-   "Buts"
+   "Petits buts"
   ],
-  "d": "F18,18,114,64 g18,50,22,270 g132,50,22,90 b44,50 o48,53 b72,30 b98,62 r62,52 r86,44 r110,50 j66,70 j92,28 j75,10 j75,90 P48,52,62,68 P70,72,95,64"
+  "d": "F22,14,106,72 g22,30,12,270 g22,70,12,270 g128,30,12,90 g128,70,12,90 b44,52 o48,55 b66,26 b98,66 r58,42 r84,54 r108,40 j70,74 j88,28 j14,50 j136,50 P48,57,66,71 P74,73,94,68 P102,64,132,53"
  },
  {
   "id": "A23",
@@ -1198,10 +1199,10 @@ export const EXERCISES = [
   "part": "A",
   "nom": "Amener les ballons dans la zone d'arrivée",
   "theme": "Conduite, esquive, notion de cible et d'adversaire",
-  "joueurs": "Une équipe d'attaquants avec un ballon chacun, quelques défenseurs",
-  "terrain": "Taille libre : une ligne de départ, des zones protégées sur le parcours et une zone d'arrivée au fond",
-  "materiel": "Ballons, plots, cerceaux ou zones pour les zones protégées",
-  "deroulement": "Les attaquants partent tous ensemble et doivent amener le plus de ballons possible dans la zone d'arrivée, sans se faire toucher par les défenseurs. Dans une zone protégée, on ne peut pas être touché, mais on ne peut y rester que 5 secondes. Un joueur touché repart après avoir posé un pied derrière la ligne de départ. Chaque ballon déposé dans la zone d'arrivée vaut 1 point, et une manche dure au maximum une minute.",
+  "joueurs": "Une équipe d'attaquants avec un ballon chacun, 3 défenseurs",
+  "terrain": "Taille libre : un carré avec la zone d'arrivée au centre, 3 zones protégées autour d'elle et des départs sur les quatre côtés",
+  "materiel": "Ballons (avec une réserve le long des côtés), plots, cerceaux ou zones pour les zones protégées",
+  "deroulement": "Les attaquants partent tous ensemble, des quatre côtés du carré, et doivent amener le plus de ballons possible dans la zone d'arrivée placée au centre, sans se faire toucher par les défenseurs. Dans une zone protégée, on ne peut pas être touché, mais on ne peut y rester que 5 secondes. Un joueur touché repart après avoir posé un pied derrière sa ligne de départ. Chaque ballon déposé dans la zone d'arrivée vaut 1 point, et une manche dure au maximum une minute.",
   "variantes": "Jouer à la main, les défenseurs touchant le porteur ; supprimer les zones protégées ; autoriser les passes entre attaquants.",
   "duree": "10 min",
   "min": 10,
@@ -1218,7 +1219,7 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Cerceaux"
   ],
-  "d": "L22,12,22,88 Z112,12,26,76 Z48,22,18,18 Z66,60,18,18 b14,24 o18,27 b14,42 o18,45 b14,60 o18,63 b14,78 o18,81 r84,34 r96,56 r60,50 D20,42,48,32 D66,31,90,20,112,26"
+  "d": "F36,12,78,76 Z65,40,20,20 Z68,16,14,14 Z44,66,14,14 Z92,66,14,14 r62,34 r56,54 r92,52 b28,26 o32,29 b28,74 o32,77 b122,26 o118,29 b122,74 o118,77 b62,95 o66,92 b90,95 o94,92 o75,8 o31,50 o119,50 D34,75,50,73,60,64,68,57 D116,28,100,30,86,42"
  },
  {
   "id": "A28",
@@ -1228,7 +1229,7 @@ export const EXERCISES = [
   "joueurs": "2 équipes, l'une attaque et l'autre défend, en duels",
   "terrain": "Environ 12-15 m de long, avec une zone d'arrivée au fond",
   "materiel": "Ballons, plots, portes",
-  "deroulement": "L'attaquant part avec le ballon et doit l'immobiliser dans la zone d'arrivée sans le perdre et sans sortir du terrain. Le défenseur démarre dès que l'attaquant part. Dans la zone d'arrivée, l'attaquant ne peut plus être attaqué. Chaque réussite vaut 1 point pour l'attaquant et son équipe. On joue un nombre fixé de passages, puis les équipes échangent les rôles.",
+  "deroulement": "L'attaquant part avec le ballon et doit l'immobiliser dans la zone d'arrivée sans le perdre et sans sortir du terrain. Le défenseur, placé sur le côté du terrain, démarre dès que l'attaquant part. Dans la zone d'arrivée, l'attaquant ne peut plus être attaqué. Chaque réussite vaut 1 point pour l'attaquant et son équipe. On joue un nombre fixé de passages, puis les équipes échangent les rôles.",
   "variantes": "Déplacer les points de départ pour changer les angles, les courses et les feintes ; obliger l'attaquant et/ou le défenseur à passer par une porte.",
   "duree": "10 min",
   "min": 10,
@@ -1243,14 +1244,14 @@ export const EXERCISES = [
    "Ballons",
    "Plots ou assiettes"
   ],
-  "d": "F12,22,126,56 Z112,22,26,56 b22,50 o26,53 r90,50 D28,50,58,50,76,34,98,30,118,40 R86,48,80,40"
+  "d": "F12,22,126,56 Z112,22,26,56 b16,66 o20,69 r92,17 r104,15 r114,15 D22,66,46,68,66,50,90,60,118,42 R90,22,82,34,74,44"
  },
  {
   "id": "A29",
   "part": "A",
   "nom": "Frapper avant la ligne",
   "theme": "Vivacité, conduite et frappe",
-  "joueurs": "Petits groupes, l'éducateur passe",
+  "joueurs": "Petits groupes avec un gardien, l'éducateur passe",
   "terrain": "Taille libre : une ligne de frappe devant un but, une petite porte décalée",
   "materiel": "But, ballons, plots pour la ligne et la porte, obstacles",
   "deroulement": "La passe de l'éducateur déclenche le sprint du joueur. S'il arrive à frapper avant la ligne et marque, il gagne 3 points. S'il est trop tard, il doit conduire le ballon à travers une petite porte, puis marquer de l'intérieur du pied au ras d'un poteau, pour 1 point.",
@@ -1271,18 +1272,18 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Buts"
   ],
-  "d": "g138,50,24,90 L104,16,104,84 j20,24 o25,26 b20,62 c84,74 c84,86 P28,28,92,46 R24,60,88,48 P96,48,137,46"
+  "d": "g138,50,24,90 k132,50 c96,30 c96,60 L96,30,96,60 c112,70 c112,84 j44,30:E o48,33 b34,62 P52,34,91,46 R39,61,90,50 P97,46,137,42 D95,54,100,70,114,78,120,72 P122,70,137,57"
  },
  {
   "id": "A30",
   "part": "A",
   "nom": "Réagir au numéro",
   "theme": "1 c 1, réaction, tir",
-  "joueurs": "2 équipes numérotées, assises dans des cerceaux de chaque côté",
+  "joueurs": "2 équipes numérotées, chaque joueur dans un cerceau ; les cerceaux sont répartis tout autour du terrain, équipes mélangées",
   "terrain": "Environ 15 m, avec 2 buts",
   "materiel": "Cerceaux, 2 petits buts, ballons",
-  "deroulement": "Chaque joueur garde le même numéro pendant toute la séquence. L'éducateur appelle un numéro et met un ballon en jeu au centre. Les deux joueurs appelés s'affrontent en 1 c 1, et chaque but vaut 1 point.",
-  "variantes": "Après chaque passage, les deux joueurs changent de cerceau, ce qui change les adversaires ; ne valider le but qu'en conduite (le ballon franchit la ligne au pied) ; appeler deux numéros pour jouer en 2 c 2 (notion de partenaire).",
+  "deroulement": "Chaque joueur garde le même numéro pendant toute la séquence. L'éducateur, à côté du terrain, appelle un numéro et envoie un ballon en jeu. Les deux joueurs appelés s'affrontent en 1 c 1, et chaque but vaut 1 point.",
+  "variantes": "Après chaque passage, les deux joueurs changent de cerceau et prennent ceux des joueurs suivants ; ne valider le but qu'en conduite (le ballon franchit la ligne au pied) ; appeler deux numéros pour jouer en 2 c 2 (notion de partenaire).",
   "duree": "10 min",
   "min": 10,
   "age": [
@@ -1298,15 +1299,15 @@ export const EXERCISES = [
    "Petits buts",
    "Cerceaux"
   ],
-  "d": "F20,14,110,72 g20,50,12,270 g130,50,12,90 h40,10 h56,10 h72,10 h78,90 h94,90 h110,90 b40,10:1 b56,10:2 b72,10:3 r78,90:3 r94,90:2 r110,90:1 o75,50 R56,16,71,47 R94,84,79,53"
+  "d": "F40,16,70,68 g75,16,13,0 g75,84,13,180 h31,30 h31,58 h100,9 h119,28 h119,50 h119,72 h50,91 h100,91 b31,30:1 r31,58:4 b100,9:4 r119,28:3 b119,50:3 b119,72:2 r50,91:2 r100,91:1 j50,8:E o54,11 P56,14,72,46 R52,86,66,58 R114,70,84,54"
  },
  {
   "id": "A31",
   "part": "A",
   "nom": "À deux pour marquer",
   "theme": "2 c 1, partenaire, finition",
-  "joueurs": "2 équipes, attaque à deux contre un défenseur",
-  "terrain": "Environ 12 × 8-12 m, avec une zone hachurée devant un but",
+  "joueurs": "2 équipes, attaque à deux contre un défenseur, avec un gardien",
+  "terrain": "Environ 12 m de large sur 20 m de long : 12 m jusqu'à la zone hachurée, puis 8 m jusqu'au but (zone comprise)",
   "materiel": "Ballons, plots, but",
   "deroulement": "Les deux attaquants doivent atteindre la zone hachurée sans se faire toucher et sans sortir du terrain, puis marquer. Le ballon est porté à la main jusqu'à la zone, puis joué au pied. Le défenseur ne peut pas entrer dans la zone. Chaque but vaut 1 point. On joue un nombre fixé de passages, puis les équipes échangent les rôles.",
   "variantes": "Jouer au pied dès le départ.",
@@ -1325,15 +1326,15 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Buts"
   ],
-  "d": "F20,14,110,72 Z98,14,32,72 g130,50,24,90 b32,34 o36,37 b32,68 r78,50 D37,34,68,30 P70,32,98,62 R36,68,96,66 P104,64,129,54"
+  "d": "F18,17,112,66 L84,17,84,83 Z84,17,12,66 g130,50,26,90 k124,50 b22,34 o26,37 b22,66 r74,50 D27,34,48,28,66,30,84,28 R27,67,56,72,92,66 P88,30,93,60 P97,63,129,54"
  },
  {
   "id": "A32",
   "part": "A",
   "nom": "Le corps obstacle",
   "theme": "Protection du ballon, 1 c 1, tactique offensive",
-  "joueurs": "Duels, 1 c 1",
-  "terrain": "Environ 10-12 m, avec 2 petites cages et 2 zones hachurées",
+  "joueurs": "Duels, 1 c 1, par groupes de 6 (3 attaquants et 3 défenseurs)",
+  "terrain": "Un carré d'environ 10-12 m de côté : 2 petites cages aux deux coins de la ligne de départ, une zone hachurée sur la ligne d'en face et une autre sur un côté",
   "materiel": "Ballons, 2 petites cages, plots",
   "deroulement": "L'éducateur met un ballon en jeu à l'avantage de l'attaquant. L'attaquant protège le ballon avec son corps et essaie de progresser. Il marque 1 point s'il garde le ballon et 2 points s'il marque dans l'une des deux cages. Le défenseur marque 1 point s'il arrête le ballon dans l'une des deux zones hachurées. Un ballon sorti ne rapporte rien. Chaque séquence dure 15 s au maximum. On joue 15 ballons, 5 par joueur.",
   "coaching": "Placer son corps entre l'adversaire et le ballon.",
@@ -1352,7 +1353,7 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Petits buts"
   ],
-  "d": "F25,14,100,72 g125,32,12,90 g125,68,12,90 Z25,14,16,30 Z25,56,16,30 j75,92 o75,86 b80,50 r66,50 P76,84,84,56 D86,50,104,44,122,34"
+  "d": "F42,17,66,66 Z42,8,66,9 Z33,17,9,66 c43,83 c53,83 c97,83 c107,83 j118,92:E o113,89 b113,70 r75,91 P111,86,78,46 R109,67,82,46 R74,86,72,54 D77,44,66,56,56,70,49,81"
  },
  {
   "id": "A33",
@@ -1416,7 +1417,7 @@ export const EXERCISES = [
   "terrain": "Taille libre : un carré de réception devant un but, 2 bornes près du but",
   "materiel": "But, ballons, plots",
   "deroulement": "Le tireur reçoit une passe dans le carré, en sort et tire au but, en 3 touches au maximum, avec un ballon toujours en mouvement. Au moment où le tireur contrôle, le gardien doit aller toucher l'une des deux bornes avant de pouvoir revenir arrêter le tir. Un but vaut 1 point, un tir non cadré coûte 1 point. On joue des séquences de 3 min ou un nombre fixé de ballons.",
-  "variantes": "Jouer sans contrôle, sur un centre en retrait (le gardien se déplace pendant le centre) ; jouer du pied faible ; 1 point de bonus pour deux buts de suite.",
+  "variantes": "Jouer sans contrôle, sur un centre en retrait (le gardien se déplace pendant le centre) ; jouer du pied faible ; 1 point pour deux buts de suite.",
   "coaching": "Soigner le premier contrôle pour sortir du carré prêt à frapper ; pour le gardien, se replacer vite face au tireur.",
   "duree": "20 min",
   "min": 20,
@@ -1433,14 +1434,14 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Buts"
   ],
-  "d": "Z58,36,28,28 g138,50,24,90 c128,24 c128,76 k130,50 j26,24 o31,26 b70,50 r14,62 P33,28,64,46 D74,50,94,46 P96,46,137,42 R130,54,128,70"
+  "d": "Z66,38,26,26 g138,50,24,90 c128,26 c128,74 k131,50 b124,12 o119,14 b50,52 r42,60 P116,16,84,44 R54,52,76,51 D82,50,98,58 P100,58,137,46 R130,54,128,70"
  },
  {
   "id": "A36",
   "part": "A",
   "nom": "Fixer et éliminer (2 c 1 par zones)",
   "theme": "2 c 1, fixer, passe ou dribble",
-  "joueurs": "Attaquants par deux, défenseurs fixes dans leurs zones",
+  "joueurs": "Attaquants par deux, défenseurs fixes dans leurs zones, un gardien",
   "terrain": "Taille libre : des zones hachurées successives puis une zone de finition devant un but",
   "materiel": "Ballons, plots, but",
   "deroulement": "Les deux attaquants progressent ballon au sol et doivent éliminer, par une passe ou un dribble, les défenseurs qui restent chacun dans sa zone. Un ballon maîtrisé dans la zone de finition vaut 1 point, un but 1 point de plus. On joue 10 ballons, soit 20 points au maximum.",
@@ -1462,17 +1463,17 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Buts"
   ],
-  "d": "Z36,18,22,64 Z68,18,22,64 Z100,18,34,64 g134,50,24,90 r47,50 r79,50 b16,36 o20,39 b16,66 D21,36,40,34 P42,35,60,64 R20,66,60,68 D64,64,72,58 P74,57,100,34 P104,34,133,46"
+  "d": "Z36,18,22,64 Z68,18,22,64 L100,18,100,82 g134,50,24,90 k128,50 r47,50 r78,42 b16,36 o20,39 b16,66 D21,36,40,34 P42,35,60,64 R20,66,60,68 D64,64,72,58 P74,57,104,34 P106,34,133,46"
  },
  {
   "id": "A37",
   "part": "A",
   "nom": "Cadrer et fermer les angles (défense par couloirs)",
   "theme": "Défense, cadrer le porteur, couverture, réduire les intervalles",
-  "joueurs": "Attaquants fixes dans leurs zones, 2 défenseurs",
-  "terrain": "Environ 15-20 m de long, des zones de 5 m et des portes de chaque côté (portes face à face et en diagonale)",
-  "materiel": "Plots, ballons",
-  "deroulement": "Les attaquants, chacun fixe dans sa zone, cherchent à faire traverser une passe au sol à travers une porte. Une passe dans la porte du même couloir vaut 3 points, une passe en diagonale 1 point. Les deux défenseurs doivent toujours défendre dans la moitié où se trouve le ballon : l'un cadre le porteur, l'autre couvre et ferme l'intervalle.",
+  "joueurs": "4 attaquants, deux dans chaque zone extérieure, et 2 défenseurs",
+  "terrain": "Environ 15-20 m de large sur 18 m de long : une zone de 5 m à chaque bout, une zone centrale de 8 m, et deux portes côte à côte sur la ligne médiane",
+  "materiel": "Plots, 3 piquets pour les portes, ballons",
+  "deroulement": "Les attaquants restent dans leur zone. Ils se passent le ballon jusqu'à pouvoir l'envoyer au sol à un partenaire de la zone d'en face, à travers l'une des deux portes. Une passe par la porte du même couloir vaut 3 points, une passe par la porte en diagonale 1 point. Les deux défenseurs doivent toujours défendre dans la moitié où se trouve le ballon : l'un cadre le porteur, l'autre couvre et ferme l'intervalle.",
   "variantes": "Donner plus de touches aux attaquants pour laisser plus de temps aux défenseurs ; modifier les dimensions.",
   "coaching": "Se placer entre le ballon et le but (ou la porte), orienter le porteur vers le côté le moins dangereux.",
   "duree": "20 min",
@@ -1484,11 +1485,13 @@ export const EXERCISES = [
   "skills": [
    "Défendre et récupérer le ballon"
   ],
+  "nmin": 6,
   "gear": [
    "Ballons",
-   "Plots ou assiettes"
+   "Plots ou assiettes",
+   "Piquets"
   ],
-  "d": "F12,16,126,68 L12,50,138,50 L54,16,54,84 L96,16,96,84 c54,26 c54,40 c54,60 c54,74 c96,26 c96,40 c96,60 c96,74 b24,33 o28,36 b24,67 b126,33 b126,67 r66,36 r78,56 P30,33,122,33 P30,36,122,63"
+  "d": "F12,10,126,80 Z12,10,35,80 Z103,10,35,80 L75,10,75,90 c75,12 c75,50 c75,88 b28,30 o32,33 b28,70 b122,30 b122,70 r56,40 r62,58 P31,36,29,64 P33,71,116,71"
  },
  {
   "id": "A38",
@@ -1586,11 +1589,43 @@ export const EXERCISES = [
   "d": "F12,14,126,72 Z54,14,42,72 b30,32 o34,35 b30,68 b120,32 b120,68 r75,38 r75,62 P36,36,114,66 R75,56,75,51"
  },
  {
+  "id": "J14",
+  "part": "A",
+  "nom": "Progresser quand l'espace est libre",
+  "theme": "Conduite vers l'avant, jeu en zones",
+  "joueurs": "Paires d'attaquants qui se relaient, 2 défenseurs fixes (un par moitié) et 1 gardien",
+  "terrain": "Environ 35 × 15 m, deux moitiés séparées par une zone médiane, un seul but",
+  "materiel": "1 but, plots, chasubles, ballons",
+  "deroulement": "Deux attaquants partent de la ligne opposée au but. Ils traversent les deux moitiés, chacune gardée par un défenseur qui n'en sort pas, puis essaient de marquer. Le ballon reste au sol et seule la passe en retrait est autorisée : pour avancer, il faut donc conduire le ballon dès qu'un espace s'ouvre devant soi. Le gardien relance obligatoirement dans la zone défensive. Chaque but vaut 1 point.",
+  "variantes": "Autoriser la passe vers l'avant entre partenaires d'une même zone, seulement si le receveur est en retrait du passeur ; faire partir un joueur à la poursuite des deux attaquants.",
+  "coaching": "Lever la tête, et si personne n'est devant, avancer avec le ballon.",
+  "duree": "20 min",
+  "min": 20,
+  "age": [
+   9,
+   12
+  ],
+  "skills": [
+   "Conduite de balle",
+   "Largeur et profondeur"
+  ],
+  "nmin": 5,
+  "gear": [
+   "Ballons",
+   "Plots ou assiettes",
+   "Chasubles",
+   "Buts"
+  ],
+  "d": "F12,22,126,54 Z68,22,10,54 g138,49,20,90 k132,49 b17,34 o21,37 b17,64 b6,34 b6,64 r40,48 r98,50 D22,34,36,30,50,31 P52,33,48,60 R22,65,44,64 D50,63,60,67,76,62 P79,60,76,37 R54,29,64,28,73,32 D79,34,94,30,108,36 P110,37,137,46"
+ },
+ {
   "id": "J1",
   "part": "J",
-  "nom": "5 c 5 + 1 c 1 sur terrain annexe",
-  "terrain": "20 × 30 m, avec un 1 c 1 sur 7 × 10 m à côté",
-  "deroulement": "Match à 5 c 5 sur grands buts. À côté, deux joueurs s'affrontent en 1 c 1 pendant 2 min. Le gagnant rapporte un but à son équipe sur le grand terrain, puis deux nouveaux joueurs prennent la place.",
+  "nom": "4 c 4 + 1 c 1 sur terrain annexe",
+  "joueurs": "2 équipes de 4, gardien compris, + 1 joueur par équipe au duel (10 joueurs) ; à 14, un 1 c 1 et un 2 c 2 à côté",
+  "terrain": "Environ 30 × 25 m, buts de 5 m ; 1 c 1 sur 7 × 10 m et 2 c 2 sur 10 × 15 m à côté",
+  "materiel": "2 buts, petits buts pour les duels, chasubles, ballons",
+  "deroulement": "Match à 4 c 4 avec gardiens. À côté, deux joueurs s'affrontent en 1 c 1 pendant 2 min. Le gagnant rapporte un but à son équipe sur le grand terrain, puis deux nouveaux joueurs prennent la place.",
   "duree": "30 min",
   "theme": "",
   "min": 30,
@@ -1601,14 +1636,14 @@ export const EXERCISES = [
   "skills": [
    "Dribble, feintes et 1 contre 1"
   ],
-  "nmin": 12,
+  "nmin": 10,
   "gear": [
    "Ballons",
    "Chasubles",
    "Buts",
    "Petits buts"
   ],
-  "d": "F8,14,92,72 g8,50,20,270 g100,50,20,90 k14,50 k94,50 b30,28 b30,72 b54,40 b72,62 r44,56 r62,26 r62,78 r82,42 o58,43 F112,26,30,48 g127,26,10,0 g127,74,10,180 b127,60 o131,57 r127,40"
+  "d": "F8,14,92,72 g8,50,22,270 g100,50,22,90 k14,50 k94,50 b36,30 b36,70 b56,44 o60,47 r72,30 r72,70 r52,62 F112,26,30,48 g127,26,10,0 g127,74,10,180 b127,60 o131,57 r127,40"
  },
  {
   "id": "J2",
@@ -1663,7 +1698,8 @@ export const EXERCISES = [
   "id": "J4",
   "part": "J",
   "nom": "4 c 4 montée-descente",
-  "deroulement": "Plusieurs mini-terrains. Les gagnants montent et les perdants descendent, ou chaque équipe choisit un adversaire qu'elle n'a pas encore affronté. Les joueurs arbitrent eux-mêmes.",
+  "joueurs": "Équipes de 4, gardien compris, sur au moins 2 terrains (16 joueurs)",
+  "deroulement": "Plusieurs mini-terrains avec 2 buts et des gardiens. Les gagnants montent et les perdants descendent, ou chaque équipe choisit un adversaire qu'elle n'a pas encore affronté. Les joueurs arbitrent eux-mêmes.",
   "duree": "20 min",
   "theme": "",
   "min": 20,
@@ -1672,14 +1708,14 @@ export const EXERCISES = [
    12
   ],
   "skills": [],
-  "nmin": 8,
+  "nmin": 16,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
    "Chasubles",
-   "Petits buts"
+   "Buts"
   ],
-  "d": "F6,18,42,64 g27,18,10,0 g27,82,10,180 F54,18,42,64 g75,18,10,0 g75,82,10,180 F102,18,42,64 g123,18,10,0 g123,82,10,180 b16,36 b38,36 r16,64 r38,64 b64,36 b86,36 r64,64 r86,64 b112,36 b134,36 r112,64 r134,64 o27,50 o75,50 o123,50 R38,92,64,92 R86,92,112,92"
+  "d": "F6,20,60,60 g6,50,16,270 g66,50,16,90 k11,50 k61,50 b24,34 b24,66 b37,44 o41,47 r49,34 r49,66 r43,58 F84,20,60,60 g84,50,16,270 g144,50,16,90 k89,50 k139,50 b102,34 b102,66 b115,44 o119,47 r127,34 r127,66 r121,58 R58,90,92,90 R92,10,58,10"
  },
  {
   "id": "J5",
@@ -1729,13 +1765,13 @@ export const EXERCISES = [
  {
   "id": "J7",
   "part": "J",
-  "nom": "Matchs de base F : 5 c 5 sur un but ou 4 c 4 sur deux petits buts",
+  "nom": "Matchs de base F : 4 c 4 avec gardien ou 3 c 3 sur quatre petits buts",
   "theme": "Jeu libre, l'entraîneur observe",
-  "joueurs": "5 c 5 avec gardien, ou 4 c 4 sans gardien",
-  "terrain": "5 c 5 : environ 30 × 20 m, but de 5 m ; 4 c 4 : environ 20 × 15 m, 2 petits buts de 1-2 m de chaque côté",
-  "materiel": "Buts, chasubles, ballons",
-  "deroulement": "Match sans règles restrictives. Avec deux petits buts à défendre, on attaque celui qui est libre.",
-  "variantes": "En catégorie E, passer à 7 c 7 (45 × 30 m) ou 6 c 6 sur deux petits buts (30 × 20 m).",
+  "joueurs": "4 c 4, gardien compris, ou 3 c 3 sans gardien",
+  "terrain": "4 c 4 : environ 30 × 25 m, buts de 5 m ; 3 c 3 : environ 25 × 20 m, 2 petits buts (1,2 m) sur chaque ligne de fond",
+  "materiel": "2 buts ou 4 petits buts, chasubles, ballons",
+  "deroulement": "Match sans règles restrictives. En 3 c 3, chaque équipe attaque deux petits buts et en défend deux : on attaque celui qui est libre.",
+  "variantes": "En catégorie E, passer à 6 c 6 avec gardien (environ 45 × 30 m) ou à 3 c 3 sur quatre petits buts (25-30 × 20-25 m).",
   "duree": "20-30 min",
   "min": 30,
   "age": [
@@ -1743,13 +1779,14 @@ export const EXERCISES = [
    10
   ],
   "skills": [],
-  "nmin": 8,
+  "nmin": 6,
   "gear": [
    "Ballons",
    "Chasubles",
-   "Buts"
+   "Buts",
+   "Petits buts"
   ],
-  "d": "F12,12,126,76 g12,50,24,270 g138,50,24,90 k18,50 k132,50 b38,50 b60,24 b60,76 b84,50 o88,53 r112,50 r92,26 r92,74 r70,42"
+  "d": "F30,13,90,74 g30,50,24,270 g120,50,24,90 k36,50 k114,50 b56,28 b56,72 b74,44 o78,47 r96,30 r96,70 r70,60"
  },
  {
   "id": "J8",
@@ -1781,13 +1818,13 @@ export const EXERCISES = [
  {
   "id": "J9",
   "part": "J",
-  "nom": "7 c 7 avec duels satellites 1 c 1 et 2 c 2",
+  "nom": "6 c 6 avec duels satellites 1 c 1 et 2 c 2",
   "theme": "Conclure, largeur et profondeur",
-  "joueurs": "14 enfants ou plus",
-  "terrain": "7 c 7 : 45 × 30 m ; 2 c 2 : 10 × 15 m ; 1 c 1 : 7 × 10 m",
+  "joueurs": "14 enfants ou plus, en 2 équipes ; 6 c 6 gardien compris, les autres en duel",
+  "terrain": "6 c 6 : environ 45 × 30 m, buts de 5 m ; 2 c 2 : 10 × 15 m ; 1 c 1 : 7 × 10 m",
   "materiel": "2 cages enfants, 4 petites cages, chasubles de 2 couleurs, assiettes, ballons",
-  "deroulement": "Match à 7 c 7 avec gardiens, 7 parties de 3 minutes. On change de gardien et de positions toutes les 3-5 min. S'il y a plus de 14 enfants, les autres jouent des duels 1 c 1 ou 2 c 2 à côté ; après 3 minutes, ils rejoignent le grand terrain. Chaque duel gagné rapporte un but à l'équipe.",
-  "coaching": "L'équipe enchaîne-t-elle 3 à 5 passes ? Aux arrêts, rappeler le principe largeur et profondeur. En F, même forme à 5 c 5 (20 × 30 m) avec le principe « chercher à conclure avec détermination ».",
+  "deroulement": "Match à 6 c 6 avec gardiens, 7 parties de 3 minutes. À chaque partie, les joueurs en surnombre jouent un duel à côté : 1 c 1 à 14 enfants, 2 c 2 à 16, les deux à 18. Après 3 minutes, ils rejoignent le grand terrain et d'autres prennent leur place ; à 14, chacun passe une fois au duel. On change aussi de gardien et de positions. Chaque duel gagné rapporte un but à l'équipe.",
+  "coaching": "L'équipe enchaîne-t-elle 3 à 5 passes ? Aux arrêts, rappeler le principe largeur et profondeur. En F, même forme à 4 c 4 (30 × 25 m) avec le principe « chercher à conclure avec détermination ».",
   "duree": "20 min",
   "min": 20,
   "age": [
@@ -1807,18 +1844,18 @@ export const EXERCISES = [
    "Buts",
    "Petits buts"
   ],
-  "d": "F6,8,96,84 g6,50,20,270 g102,50,20,90 k12,50 k96,50 b26,32 b26,68 b44,50 b58,22 b58,78 b72,50 r84,32 r84,68 r66,40 r50,64 r50,34 r38,50 o48,53 F114,8,28,34 g128,8,10,0 g128,42,10,180 b122,18 b134,18 r122,32 r134,32 F114,56,28,34 g128,56,10,0 g128,90,10,180 b128,66 r128,80"
+  "d": "F6,18,96,64 g6,50,20,270 g102,50,20,90 k12,50 k96,50 b28,34 b28,66 b48,50 o52,53 b66,28 b66,72 r82,36 r82,64 r64,44 r46,34 r46,68 F114,8,28,34 g128,8,10,0 g128,42,10,180 b122,18 b134,18 r122,32 r134,32 F114,56,28,34 g128,56,10,0 g128,90,10,180 b128,66 r128,80"
  },
  {
   "id": "J10",
   "part": "J",
   "nom": "6 c 6 en trois zones (2 c 2 par zone)",
   "theme": "Jouer à travers les lignes, occupation de l'espace",
-  "joueurs": "6 c 6 avec gardiens",
+  "joueurs": "6 c 6 dans les zones + 1 gardien par équipe, soit 14 joueurs",
   "terrain": "Environ 40 × 25 m divisé en 3 zones",
   "materiel": "2 buts, cônes, chasubles",
   "deroulement": "Chaque zone accueille un 2 contre 2 et les joueurs restent dans leur zone. Pour marquer, le ballon doit passer par les trois zones. On change les joueurs de zone régulièrement, pour que chacun défende et attaque.",
-  "variantes": "Un joueur peut suivre sa passe dans la zone suivante ; supprimer les zones en fin de séance.",
+  "variantes": "Un joueur peut suivre sa passe dans la zone suivante ; supprimer les zones en fin de séance ; à 12 joueurs, jouer sans gardiens, sur petits buts.",
   "coaching": "Encourager les joueurs à se parler ; donner peu de consignes tactiques.",
   "duree": "20 min",
   "min": 20,
@@ -1830,7 +1867,7 @@ export const EXERCISES = [
    "Largeur et profondeur",
    "Passe et contrôle"
   ],
-  "nmin": 12,
+  "nmin": 14,
   "gear": [
    "Plots ou assiettes",
    "Chasubles",
@@ -1899,7 +1936,7 @@ export const EXERCISES = [
   "nom": "Jeu des prénoms (sans ballon)",
   "theme": "Agrandir l'espace, démarquage, prise d'information",
   "joueurs": "2 équipes",
-  "terrain": "Taille libre : avec une zone d'en-but de chaque côté (zones à 1 point et à 3 points)",
+  "terrain": "Taille libre : avec une zone d'en-but de chaque côté, divisée en trois : 3 points au centre, 1 point dans chaque coin",
   "materiel": "Plots, chasubles, ballon pour la variante",
   "deroulement": "On joue sans ballon : la passe est simulée. Le porteur lève le bras et « passe » le ballon en criant le prénom d'un partenaire. Le porteur qui atteint la zone d'en-but sans être touché marque 1 ou 3 points selon la zone. Un défenseur récupère le ballon en touchant le porteur ; le joueur de son équipe le plus proche de sa propre ligne devient alors porteur.",
   "variantes": "Interdire la passe si un adversaire se trouve entre le porteur et le receveur ; jouer avec le hors-jeu ; interdire les passes « impossibles » ; jouer avec un vrai ballon au pied.",
@@ -1920,37 +1957,7 @@ export const EXERCISES = [
    "Plots ou assiettes",
    "Chasubles"
   ],
-  "d": "F8,12,134,76 Z8,12,12,76 Z20,12,12,76 Z118,12,12,76 Z130,12,12,76 b50,50 b64,26 b64,74 b92,36 r74,50 r88,60 r100,26 r106,56 P54,48,87,37 R94,34,116,28"
- },
- {
-  "id": "J14",
-  "part": "J",
-  "nom": "Progresser quand l'espace est libre",
-  "theme": "Conduite vers l'avant, jeu en zones",
-  "joueurs": "2 équipes avec gardiens, défenseurs fixes dans leurs zones",
-  "terrain": "Environ 35 × 15 m, découpé en zones",
-  "materiel": "2 buts, plots, chasubles, ballons",
-  "deroulement": "On marque en jouant ballon au sol, mais seule la passe en retrait est autorisée : pour avancer, il faut donc conduire le ballon dès qu'un espace s'ouvre devant soi. Le gardien relance obligatoirement dans sa zone défensive. Les défenseurs restent chacun dans leur zone. Chaque but vaut 1 point.",
-  "variantes": "Autoriser la passe vers l'avant entre partenaires d'une même zone, seulement si le receveur est en retrait du passeur ; lancer un joueur à la poursuite des deux attaquants.",
-  "coaching": "Lever la tête, et si personne n'est devant, avancer avec le ballon.",
-  "duree": "20 min",
-  "min": 20,
-  "age": [
-   9,
-   12
-  ],
-  "skills": [
-   "Conduite de balle",
-   "Largeur et profondeur"
-  ],
-  "nmin": 10,
-  "gear": [
-   "Ballons",
-   "Plots ou assiettes",
-   "Chasubles",
-   "Buts"
-  ],
-  "d": "F8,16,134,68 L42,16,42,84 L75,16,75,84 L108,16,108,84 g8,50,22,270 g142,50,22,90 k14,50 k136,50 b30,40 o34,43 b34,68 r58,54 r90,46 r120,54 D35,40,56,28,84,26 P84,28,72,60"
+  "d": "F20,14,110,72 L34,14,34,86 L116,14,116,86 Z20,14,14,20 Z20,66,14,20 Z116,14,14,20 Z116,66,14,20 b56,50 b46,24 b46,76 b76,24 b92,46 r68,60 r84,36 r84,72 r102,28 r104,64 R97,46,108,48,123,50"
  },
  {
   "id": "J15",
@@ -2009,7 +2016,7 @@ export const EXERCISES = [
   "part": "V",
   "nom": "Petits combats (courageux et fort)",
   "variantes": "Tirer l'autre au-delà d'une ligne (une corde au sol) ; protéger un ballon au sol pendant que l'autre essaie de le prendre.",
-  "regles": "Ce qui fait mal est interdit ; « stop » veut dire qu'on lâche tout ; on se salue avant et après.",
+  "regles": "Ce qui fait mal est interdit ; « stop » veut dire qu'on lâche tout ; on se salue avant et après ; retirer bijoux et montres ; délimiter les zones de combat et garder un espace libre autour ; former des paires équilibrées et changer souvent d'adversaire.",
   "duree": "10 min",
   "deroulement": "Face à face en appui facial : qui touche le plus de fois la main de l'autre en 30 s ?",
   "theme": "",
@@ -2023,6 +2030,7 @@ export const EXERCISES = [
   ],
   "gear": [
    "Ballons",
+   "Plots ou assiettes",
    "Cordes"
   ]
  },
@@ -2051,7 +2059,7 @@ export const EXERCISES = [
   "part": "V",
   "nom": "Le « jeu à 10 » : défis de manipulation du ballon (en rythme et habile)",
   "duree": "10-15 min",
-  "deroulement": "Une série de 10 défis décroissants, à faire seul :\n- 10 lancers rattrapés ;\n- 9 lancers en touchant le sol avant de rattraper ;\n- 8 lancers à une main ;\n- 7 lancers avec un tour sur soi ;\n- 6 lancers avec une tête ;\n- 5 lancers rattrapés dans le dos ;\n- 4 jongles ;\n- 3 levers du ballon sans les mains ;\n- 2 lancers rattrapés dans le dos puis relancés ;\n- 1 lancer en s'asseyant et en se relevant.\nL'enfant montre chaque défi à l'entraîneur avant de passer au suivant.",
+  "deroulement": "Une série de 10 défis décroissants, à faire seul :\n- 10 lancers rattrapés ;\n- 9 lancers en touchant le sol avant de rattraper ;\n- 8 lancers à une main ;\n- 7 lancers avec un tour sur soi ;\n- 6 lancers avec un rebond sur la cuisse avant de rattraper ;\n- 5 lancers rattrapés dans le dos ;\n- 4 jongles ;\n- 3 levers du ballon sans les mains ;\n- 2 lancers rattrapés dans le dos puis relancés ;\n- 1 lancer en s'asseyant et en se relevant.\nL'enfant montre chaque défi à l'entraîneur avant de passer au suivant.",
   "theme": "",
   "min": 15,
   "age": [
@@ -2173,7 +2181,7 @@ export const EXERCISES = [
   "joueurs": "Individuel, toute l'équipe en même temps",
   "terrain": "Un espace libre",
   "materiel": "1 ballon par enfant, une fiche de suivi",
-  "deroulement": "Chaque joueur part ballon en main et doit le récupérer à la main pour valider un niveau. Les surfaces de rattrapage sont permises mais ne comptent pas. On ne passe au niveau suivant qu'après avoir réussi le précédent. Il y a 20 niveaux par contrat, et il faut finir le Bronze pour passer à l'Argent, puis à l'Or.\n- Bronze : 1 jongle du pied (1 à 5 fois de suite), puis 2 jongles du pied, puis pied + cuisse, puis 3 jongles du pied.\n- Argent : pied faible seul, puis 5 à 10 jongles, puis un pied droit + un pied gauche, puis 2 pieds + 1 cuisse.\n- Or : séries au pied faible, pieds alternés (4 à 10), pieds alternés + cuisses, puis 15, 20 et 30 jongles.",
+  "deroulement": "Chaque joueur part ballon en main et doit le récupérer à la main pour valider un niveau. Les surfaces de rattrapage sont permises mais ne comptent pas. On ne passe au niveau suivant qu'après avoir réussi le précédent. Il y a 20 niveaux par contrat, et il faut finir le Bronze pour passer à l'Argent, puis à l'Or.\n- Bronze : 1 jongle du pied, puis 2 jongles du pied, puis 1 pied + 1 cuisse, puis 3 jongles du pied, chaque série étant à réussir 1 à 5 fois de suite.\n- Argent : 1 jongle du pied faible (1 à 4 fois de suite), puis 5 jongles (2 fois), puis 1 pied droit + 1 pied gauche (1 à 5 fois de suite), puis 2 pieds + 1 cuisse (1 à 5 fois de suite), puis 6, 7, 8, 9 et 10 jongles.\n- Or : pied faible (1 jongle 5 fois de suite, puis 2 jongles 4 fois de suite), 15 jongles, pieds alternés (4, 6, 8, 10), 4 puis 6 pieds alternés + 2 cuisses, 3 à 5 jongles du pied faible, 8 puis 10 pieds alternés + 2 cuisses, 20 jongles, séries inégales pied droit + pied gauche (2 + 2, 4 + 2, 8 + 3, 10 + 4), puis 30 jongles.",
   "variantes": "Noter le niveau atteint sur la fiche et reprendre à ce niveau la séance suivante ; au début de chaque mois, repartir au niveau 0 du contrat en cours pour confirmer.",
   "duree": "10 min",
   "min": 10,
@@ -2197,8 +2205,8 @@ export const EXERCISES = [
   "joueurs": "Individuel",
   "terrain": "Un espace libre, ou un circuit de plusieurs carrés pour la version tour",
   "materiel": "1 ballon par enfant, plots",
-  "deroulement": "L'éducateur annonce un défi, par exemple le plus de contacts en 1 min, ou le plus de séries de X jongles du pied fort, du pied faible ou de la tête en 1 min. Le meilleur score gagne 1 point.\n- Version tour : il faut réussir le défi (départ et réception à la main) avant de passer au carré suivant. Au 1er tour, on réussit le défi 1 fois, au 2e tour 2 fois, et ainsi de suite. Qui fait le plus de tours ?",
-  "variantes": "Le gagnant annonce le défi suivant ; pied fort au 1er tour, pied faible au 2e, tête au 3e ; changer les défis chaque semaine.",
+  "deroulement": "L'éducateur annonce un défi, par exemple le plus de contacts en 1 min, ou le plus de séries de X jongles du pied fort ou du pied faible en 1 min. Le meilleur score gagne 1 point.\n- Version tour : il faut réussir le défi (départ et réception à la main) avant de passer au carré suivant. Au 1er tour, on réussit le défi 1 fois, au 2e tour 2 fois, et ainsi de suite. Qui fait le plus de tours ?",
+  "variantes": "Le gagnant annonce le défi suivant ; pied fort au 1er tour, pied faible au 2e, pieds alternés au 3e ; changer les défis chaque semaine.",
   "duree": "10 min",
   "min": 10,
   "age": [
@@ -2300,7 +2308,7 @@ export const EXERCISES = [
   "joueurs": "Toute l'équipe",
   "terrain": "Plusieurs cercles formés avec des cordes à environ 10 m de la ligne de tir",
   "materiel": "1 ballon par enfant, cordes à sauter (environ 1 par enfant)",
-  "deroulement": "Chaque joueur essaie d'arrêter son ballon à l'intérieur d'un cercle, d'abord avec le pied, puis à la main, puis de la tête. Tout le monde tire en même temps, autant de fois qu'il veut.",
+  "deroulement": "Chaque joueur essaie d'arrêter son ballon à l'intérieur d'un cercle, d'abord avec le pied, puis à la main. Tout le monde tire en même temps, autant de fois qu'il veut.",
   "variantes": "Varier la distance ; pied gauche / pied droit ; compter les ballons dans les cercles par équipe.",
   "duree": "10 min",
   "min": 10,
@@ -2346,4 +2354,4 @@ export const EXERCISES = [
 ];
 export const THEMES = ["Conduite de balle","Dribble, feintes et 1 contre 1","Protéger et conserver le ballon","Passe et contrôle","Se démarquer et jouer en supériorité","Largeur et profondeur","Marquer des buts","Défendre et récupérer le ballon"];
 export const EXTRAS = ["Coordination et vitesse","Jonglage et adresse"];
-export const TEMPLATES = [{"id":"S1","theme":"Largeur et profondeur","titre":"Se créer des occasions de but","cat":"E","joueurs":14,"items":[["E2",10],["E3",10,"3 voleurs qui attendent leur tour"],["A6",20,"3 min libres, puis travail de la largeur et de la profondeur, puis 3 min sans arrêt en comptant les buts"],["V3",20,"Finir par une course par équipes de 3 sur 10 m"],["J9",20,"7 parties de 3 min"],["R4",10]]},{"id":"S2","theme":"Dribble, feintes et 1 contre 1","titre":"Dribbler","cat":"F","joueurs":14,"items":[["E1",20],["A3",20,"2 ateliers de 7, puis concours de 4 essais chacun"],["E4",20,"3 chasseurs, défi en moins de 2 min"],["J1",20,"7 parties de 3 min, avec 1 c 1 et 2 c 2 à côté"],["R2",10]]},{"id":"S3","theme":"Passe et contrôle","titre":"La passe : jeu, technique, jeu","cat":"","joueurs":12,"items":[["E12",15],["A24",15],["J11",20],["",20,"Rotation des postes","Match libre"],["R3",5]]},{"id":"S4","titre":"Quatre ateliers en rotation","cat":"E","joueurs":16,"items":[["V5",10,"Atelier A"],["E16",10,"Atelier A"],["E17",10,"Atelier B"],["V9",10,"Atelier B"],["A36",20,"Atelier C"],["J12",20,"Atelier D, à 7 c 7"]]}];
+export const TEMPLATES = [{"id":"S1","theme":"Largeur et profondeur","titre":"Se créer des occasions de but","cat":"E","joueurs":14,"items":[["E2",10],["E3",10,"3 voleurs qui attendent leur tour"],["A6",20,"3 min libres, puis travail de la largeur et de la profondeur, puis 3 min sans arrêt en comptant les buts"],["V3",20,"Finir par une course par équipes de 3 sur 10 m"],["J9",20,"7 parties de 3 min, un joueur par équipe au duel"],["R4",10]]},{"id":"S2","theme":"Dribble, feintes et 1 contre 1","titre":"Dribbler","cat":"F","joueurs":14,"items":[["E1",20],["A3",20,"2 ateliers de 7, puis concours de 4 essais chacun"],["E4",20,"3 chasseurs, défi en moins de 2 min"],["J1",20,"7 parties de 3 min, avec 1 c 1 et 2 c 2 à côté"],["R2",10]]},{"id":"S3","theme":"Passe et contrôle","titre":"La passe : jeu, technique, jeu","cat":"","joueurs":12,"items":[["E12",15],["A24",15],["J11",20],["",20,"Rotation des postes","Match libre"],["R3",5]]},{"id":"S4","titre":"Quatre ateliers en rotation","cat":"E","joueurs":16,"items":[["V5",10,"Atelier A"],["E16",10,"Atelier A"],["A28",10,"Atelier B"],["V9",10,"Atelier B"],["A36",20,"Atelier C"],["J12",20,"Atelier D, à 6 c 6 ; 2 remplaçants par équipe, changement toutes les 5 min"]]}];
