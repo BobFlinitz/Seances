@@ -1,4 +1,4 @@
-import { EXERCISES, TEMPLATES } from './data.js';
+import { EXERCISES, TEMPLATES, THEMES, EXTRAS } from './data.js';
 import { boardSvg, boardPng, emptyBoard, mountEditor, TOOLS, toolIcon } from './board.js';
 import * as store from './store.js';
 import { S, save, touch, getEx, getSession, boardOf, total, itemName, uid } from './store.js';
@@ -88,17 +88,20 @@ $('#sheet').addEventListener('click', e => { if (e.target === e.currentTarget) c
 const persist = o => { touch(o); if (!store.storageOk) toast('Enregistrement impossible : espace de stockage bloqué ou plein.'); };
 
 /* ---------- Séances ---------- */
+const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
+const ageOpts = cur => opt('', 'Tous', cur) + opt('8-9', '8-9 ans', cur) + opt('10-12', '10-12 ans', cur);
+const durOpts = cur => [...new Set([45, 60, 75, 80, 90, 105, 120, cur])].sort((a, b) => a - b).map(m => `<option value="${m}"${m === cur ? ' selected' : ''}>${m} min</option>`).join('');
 const partOf = i => getEx(i.ex)?.part || 'X';
 const timeline = (s, i = -1) => `<div class="timeline" role="img" aria-label="${total(s)} minutes au total">${s.items.map((it, k) => `<i class="p-${partOf(it)}${k === i ? ' now' : ''}" style="flex-grow:${it.min}"></i>`).join('') || '<i class="p-0" style="flex-grow:1"></i>'}</div>`;
 
 function vSessions() {
   const now = today(), byDate = (a, b) => (a.date || '9999').localeCompare(b.date || '9999') || b.maj - a.maj;
   const next = S.seances.filter(s => !s.date || s.date >= now).sort(byDate), past = S.seances.filter(s => s.date && s.date < now).sort((a, b) => b.date.localeCompare(a.date));
-  const card = s => `<a class="card session" href="#/seance/${s.id}"><span class="when">${esc(frDate(s.date))}</span><strong>${esc(s.titre || 'Séance sans titre')}</strong>${timeline(s)}<span class="meta">${total(s)} min, ${plural(s.items.length, 'bloc')}, ${plural(s.joueurs, 'joueur')}</span></a>`;
+  const card = s => `<a class="card session" href="#/seance/${s.id}"><span class="when">${esc(frDate(s.date))}</span><strong>${esc(s.titre || 'Séance sans titre')}</strong>${timeline(s)}<span class="meta">${s.theme && s.theme !== s.titre ? esc(s.theme) + '<br>' : ''}${total(s)} min, ${plural(s.items.length, 'bloc')}, ${plural(s.joueurs, 'joueur')}</span></a>`;
   const run = S.run && getSession(S.run.sid);
   view.innerHTML = header('Séances', { end: btn('new', 'Nouvelle', 'primary', 'plus') }) + `
     ${run ? `<a class="resume" href="#/terrain/${run.id}">${ic('play')}<span>Reprendre « ${esc(run.titre || 'Séance sans titre')} »</span></a>` : ''}
-    ${next.length ? `<div class="stack">${next.map(card).join('')}</div>` : `<div class="empty"><p>${past.length ? 'Aucune séance à venir.' : 'Aucune séance pour l’instant.'}</p><p>Crée une séance vide ou pars d’un des modèles ci-dessous.</p></div>`}
+    ${next.length ? `<div class="stack">${next.map(card).join('')}</div>` : `<div class="empty"><p>${past.length ? 'Aucune séance à venir.' : 'Aucune séance pour l’instant.'}</p><p>Touche « Nouvelle » pour partir d’un thème, ou choisis un des modèles ci-dessous.</p></div>`}
     ${past.length ? `<h2 class="group">Passées</h2><div class="stack">${past.map(card).join('')}</div>` : ''}
     <h2 class="group">Modèles</h2>
     <div class="stack">${TEMPLATES.map(t => { const s = { items: t.items.map(([ex, min]) => ({ ex, min })) }; return `<button type="button" class="card session" data-a="template:${t.id}"><strong>${esc(t.titre)}</strong>${timeline(s)}<span class="meta">${total(s)} min, ${t.joueurs} joueurs${t.cat ? `, catégorie ${t.cat}` : ''}</span></button>`; }).join('')}</div>`;
@@ -116,19 +119,27 @@ function vSession(sid) {
     <div class="fields three">
       <label>Date<input type="date" data-f="date" value="${esc(s.date)}"></label>
       <label>Joueurs<input type="number" inputmode="numeric" min="0" max="99" data-f="joueurs" value="${s.joueurs || ''}"></label>
-      <label>Durée visée<select data-f="but">${[...new Set([45, 60, 75, 80, 90, 105, 120, s.but])].sort((a, b) => a - b).map(m => `<option value="${m}"${m === s.but ? ' selected' : ''}>${m} min</option>`).join('')}</select></label>
+      <label>Durée visée<select data-f="but">${durOpts(s.but)}</select></label>
     </div>
+    <div class="fields theme"><label>Thème<select data-f="theme">${opt('', 'Sans thème', s.theme)}${THEMES.map(k => opt(k, k, s.theme)).join('')}</select></label>
+      <label>Âge<select data-f="age">${ageOpts(s.age)}</select></label></div>
     <div class="sum" id="sum"></div>
     <ol class="items" id="items"></ol><p class="hint" id="swipehint">Glisse un bloc vers la gauche pour le supprimer.</p>
-    <div class="row">${btn('goto:#/ajouter/' + sid, 'Exercice', 'primary grow', 'plus')}${btn('free:' + sid, 'Bloc libre', 'grow', 'plus')}</div>
+    <div class="row">${btn('pick:' + sid, 'Exercice', 'primary grow', 'plus')}${btn('free:' + sid, 'Bloc libre', 'grow', 'plus')}</div>
+    <div id="fill">${btn('fill:' + sid, s.items.length ? 'Autre proposition' : 'Proposer une séance', 'wide', 'turn')}</div>
     <div id="gear">${gear.length ? `<h2 class="group">Matériel</h2><ul class="chips-static">${gear.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}</div>
     <label class="group block">Notes<textarea data-f="notes" rows="3" placeholder="Remarques, présences, bilan">${esc(s.notes)}</textarea></label>
     <div class="row end">${btn('dup:' + sid, 'Dupliquer')}${btn('del:' + sid, 'Supprimer', 'danger')}</div>
     <div class="dock">${btn('goto:#/terrain/' + sid, 'Démarrer sur le terrain', 'primary big', 'play')}</div>`;
   drawItems(s);
+  $('#fill').hidden = !s.theme;
   view.oninput = e => {
     const k = e.target.dataset.f;
     if (!k) return;
+    if (k === 'theme') {
+      if (!s.titre || s.titre === s.theme) $('.title-in').value = s.titre = e.target.value;
+      $('#fill').hidden = !e.target.value;
+    }
     s[k] = k === 'joueurs' || k === 'but' ? Math.max(0, Math.min(300, parseInt(e.target.value, 10) || 0)) : e.target.value;
     persist(s); drawSum(s);
   };
@@ -220,14 +231,13 @@ function itemSheet(sid, iid) {
 
 /* ---------- Bibliothèque ---------- */
 const F = { q: '', part: '', skill: '', age: '', mine: '' };
-const SKILLS = [...new Set(EXERCISES.flatMap(x => x.skills))].sort((a, b) => a.localeCompare(b, 'fr'));
-const AGES = { '8-9': [8, 9], '10-12': [10, 12] };
+const SKILLS = [...THEMES, ...EXTRAS];
 function matches() {
   const words = norm(F.q).split(/\s+/).filter(Boolean);
   return store.allExercises().filter(x => {
     if (F.part && x.part !== F.part) return false;
     if (F.skill && !x.skills.includes(F.skill)) return false;
-    if (F.age) { const [a, b] = AGES[F.age]; if (Math.min(x.age[1], b) - Math.max(x.age[0], a) < 1) return false; }
+    if (!store.fitsAge(x, F.age)) return false;
     if (F.mine === 'fav' && !S.favoris.includes(x.id)) return false;
     if (F.mine === 'perso' && !x.perso) return false;
     if (!words.length) return true;
@@ -239,17 +249,20 @@ const thumb = x => { const b = boardOf(x); return b ? boardSvg(b, 'thumb', '') :
 function rows(sid) {
   const l = matches(), s = sid && getSession(sid);
   $('#count').textContent = plural(l.length, 'exercice');
-  $('#rows').innerHTML = l.map(x => {
+  // Les titres de partie n'apparaissent que si plusieurs parties sont mélangées ; les fiches perso sont rangées avec les autres.
+  const order = Object.keys(PARTS);
+  l.sort((a, b) => order.indexOf(a.part) - order.indexOf(b.part));
+  $('#rows').innerHTML = l.map((x, i) => {
+    const sep = !F.part && x.part !== l[i - 1]?.part ? `<li class="sep"><h2>${PARTS[x.part]}</h2><span>${l.filter(o => o.part === x.part).length}</span></li>` : '';
     const n = s ? s.items.filter(i => i.ex === x.id).length : 0;
-    return `<li class="p-${x.part}"><a href="#/exo/${x.id}${sid ? '/' + sid : ''}">${thumb(x)}<span class="nm"><strong>${esc(x.nom)}</strong><small>${x.min} min, ${x.age[0]} à ${x.age[1]} ans</small><small>${esc(x.skills.join(', '))}</small></span></a>${s ? iconBtn(`add:${sid}:${x.id}`, `Ajouter ${x.nom}`, n ? 'check' : 'plus', n ? 'done' : '') : S.favoris.includes(x.id) ? `<span class="fav" title="Favori">${ic('star')}</span>` : ''}</li>`;
+    return `${sep}<li class="p-${x.part}"><a href="#/exo/${x.id}${sid ? '/' + sid : ''}">${thumb(x)}<span class="nm"><strong>${esc(x.nom)}</strong><small>${x.min} min, ${x.age[0]} à ${x.age[1]} ans</small>${x.skills.length && !F.skill ? `<small>${esc(x.skills[0])}${x.skills.length > 1 ? ` + ${x.skills.length - 1}` : ''}</small>` : ''}</span></a>${s ? iconBtn(`add:${sid}:${x.id}`, `Ajouter ${x.nom}`, n ? 'check' : 'plus', n ? 'done' : '') : S.favoris.includes(x.id) ? `<span class="fav" title="Favori">${ic('star')}</span>` : ''}</li>`;
   }).join('') || '<li class="none">Aucun exercice ne correspond. Enlève un filtre ou change la recherche.</li>';
 }
 function library(sid) {
-  const opt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
   return `<input type="search" id="q" value="${esc(F.q)}" placeholder="Chercher : passe, 3 c 1, cerceaux" aria-label="Chercher un exercice" enterkeyhint="search">
     <div class="chips" role="group" aria-label="Partie de séance">${[['', 'Tous'], ...Object.entries(PARTS)].map(([k, l]) => `<button type="button" class="chip p-${k || '0'}" data-a="part:${k}" aria-pressed="${F.part === k}">${l}</button>`).join('')}</div>
-    <div class="fields three"><label>Thème<select data-l="skill">${opt('', 'Tous', F.skill)}${SKILLS.map(k => opt(k, k, F.skill)).join('')}</select></label>
-    <label>Âge<select data-l="age">${opt('', 'Tous', F.age)}${opt('8-9', '8-9 ans', F.age)}${opt('10-12', '10-12 ans', F.age)}</select></label>
+    <div class="fields lib"><label>Thème<select data-l="skill">${opt('', 'Tous', F.skill)}${THEMES.map(k => opt(k, k, F.skill)).join('')}<optgroup label="En complément">${EXTRAS.map(k => opt(k, k, F.skill)).join('')}</optgroup></select></label>
+    <label>Âge<select data-l="age">${ageOpts(F.age)}</select></label>
     <label>Liste<select data-l="mine">${opt('', 'Toute', F.mine)}${opt('fav', 'Favoris', F.mine)}${opt('perso', 'Mes exercices', F.mine)}</select></label></div>
     <p class="count" id="count" aria-live="polite"></p><ul class="rows" id="rows"></ul>`;
 }
@@ -275,7 +288,8 @@ function vExercise(xid, sid) {
   const b = boardOf(x), fav = S.favoris.includes(xid);
   view.innerHTML = header(PARTS[x.part], { back: sid ? '#/ajouter/' + sid : '#/exos', small: true, end: iconBtn('fav:' + xid, 'Favori', 'star', fav ? 'on' : '', `aria-pressed="${fav}"`) }) + `
     <h2 class="exo-name p-${x.part}">${esc(x.nom)}</h2>
-    <p class="exo-meta"><b>${x.min} min</b> ${x.age[0]} à ${x.age[1]} ans. ${esc(x.theme || x.skills.join(', '))}</p>
+    <p class="exo-meta"><b>${x.min} min</b> ${x.age[0]} à ${x.age[1]} ans${x.theme ? '. ' + esc(x.theme) : ''}</p>
+    ${x.skills.length ? `<ul class="chips-static themes" aria-label="Thèmes">${x.skills.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
     ${b ? boardSvg(b) + LEGEND + (x.perso || S.schemas[xid] ? '' : '<p class="hint">Schéma proposé par l’app, à adapter à ton terrain.</p>') : ''}
     ${facts(x)}${sections(x)}
     ${x.duree ? `<p class="hint">Durée conseillée : ${esc(x.duree)}</p>` : ''}
@@ -458,7 +472,25 @@ const applyTheme = () => { if (S.theme) document.documentElement.dataset.theme =
 const A = {
   back: (...h) => back(h.join(':')), goto: (...h) => go(h.join(':')), close: closeSheet,
   undo() { const f = undoFn; undoFn = null; $('#toast').classList.remove('on'); f?.(); },
-  new() { go('#/seance/' + store.newSession({ date: today() }).id); },
+  new() {
+    const l = [...S.seances].sort((a, b) => b.maj - a.maj)[0] || { but: 90, joueurs: 12, age: '' };
+    sheet('Nouvelle séance', `<form id="nf"><fieldset><legend>Thème</legend><div class="checks">${['', ...THEMES].map(k => `<label><input type="radio" name="theme" value="${esc(k)}"${k ? '' : ' checked'}><span>${esc(k || 'Sans thème')}</span></label>`).join('')}</div></fieldset>
+      <div class="fields three"><label>Durée<select name="but">${durOpts(l.but)}</select></label><label>Joueurs<input name="joueurs" type="number" inputmode="numeric" min="0" max="99" value="${l.joueurs || ''}"></label><label>Âge<select name="age">${ageOpts(l.age)}</select></label></div>
+      <div class="menu"><button class="btn primary big wide" value="1" id="nfgo" disabled><span>Proposer une séance</span></button><button class="btn wide" value=""><span>Commencer vide</span></button></div></form>`);
+    $('#nf').onchange = () => { $('#nfgo').disabled = !new FormData($('#nf')).get('theme'); };
+    $('#nf').onsubmit = e => {
+      e.preventDefault();
+      const g = k => new FormData(e.target).get(k), s = store.newSession({ date: today(), titre: g('theme'), theme: g('theme'), but: g('but'), joueurs: g('joueurs'), age: g('age') });
+      if (e.submitter?.value) store.propose(s);
+      go('#/seance/' + s.id);
+    };
+  },
+  fill(sid) {
+    const s = getSession(sid), old = s.items, run = S.run;
+    store.propose(s); refresh();
+    if (old.length) toast('Exercices remplacés', () => { s.items = old; S.run = run; persist(s); refresh(); });
+  },
+  pick(sid) { const s = getSession(sid); Object.assign(F, { q: '', part: '', skill: s.theme, age: s.age, mine: '' }); go('#/ajouter/' + sid); },
   template(id) { go('#/seance/' + store.fromTemplate(id).id); toast('Séance créée depuis le modèle'); },
   free(sid) { const s = getSession(sid); store.addItem(s, '', 'Pause'); drawItems(s); itemSheet(sid, s.items.at(-1).id); },
   item: itemSheet,

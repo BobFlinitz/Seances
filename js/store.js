@@ -1,5 +1,5 @@
 // Données de l'utilisateur : enregistrement local, nettoyage des données importées, liens de partage.
-import { EXERCISES, TEMPLATES } from './data.js';
+import { EXERCISES, TEMPLATES, THEMES, EXTRAS } from './data.js';
 import { parseDsl } from './board.js';
 
 const KEY = 'seances-v1';
@@ -32,17 +32,20 @@ export function cleanSession(s) {
   if (!s || typeof s !== 'object') return null;
   return {
     id: id(s.id), titre: str(s.titre, 120), date: /^\d{4}-\d\d-\d\d$/.test(str(s.date)) ? s.date : '', joueurs: num(s.joueurs, 0, 99, 0),
-    but: num(s.but, 0, 300, 90), notes: str(s.notes), maj: num(s.maj, 0, 9e15, Date.now()),
+    but: num(s.but, 0, 300, 90), theme: THEMES.includes(s.theme) ? s.theme : '', age: ['8-9', '10-12'].includes(s.age) ? s.age : '', notes: str(s.notes), maj: num(s.maj, 0, 9e15, Date.now()),
     items: arr(s.items, 60).filter(i => i && typeof i === 'object').map(i => ({ id: id(i.id), ex: str(i.ex, 40), nom: str(i.nom, 120), min: Math.round(num(i.min, 1, 180, 10)), note: str(i.note, 1000) })),
   };
 }
+// Anciens thèmes générés par mots-clés, encore présents dans les fiches déjà créées.
+const OLD = { 'Conduite': THEMES[0], 'Dribble et 1c1': THEMES[1], 'Passe': THEMES[3], 'Tir': THEMES[6], 'Jeu collectif': THEMES[4], 'Défense': THEMES[7],
+  'Coordination': EXTRAS[0], 'Vitesse et réaction': EXTRAS[0], 'Jonglage': EXTRAS[1] };
 const TEXTS = ['theme', 'joueurs', 'terrain', 'materiel', 'deroulement', 'variantes', 'coaching'];
 export function cleanExercise(x) {
   if (!x || typeof x !== 'object') return null;
   const o = { id: /^u[\w-]{1,40}$/.test(str(x.id)) ? x.id : 'u' + uid(), perso: true, nom: str(x.nom, 120) || 'Exercice sans nom', part: 'EAJVR'.includes(x.part) && str(x.part).length === 1 ? x.part : 'A',
     min: Math.round(num(x.min, 1, 180, 10)), age: [num(x.age?.[0], 5, 18, 8), num(x.age?.[1], 5, 18, 12)], maj: num(x.maj, 0, 9e15, Date.now()) };
   for (const k of TEXTS) o[k] = str(x[k]);
-  o.skills = arr(x.skills, 9).map(v => str(v, 40)); o.gear = arr(x.gear, 12).map(v => str(v, 40));
+  o.skills = [...new Set(arr(x.skills, 12).map(v => OLD[v] || v))].filter(v => THEMES.includes(v) || EXTRAS.includes(v)); o.gear = arr(x.gear, 12).map(v => str(v, 40));
   o.board = cleanBoard(x.board);
   return o;
 }
@@ -99,12 +102,43 @@ export function newSession(o = {}) {
 }
 export function fromTemplate(tid) {
   const t = TEMPLATES.find(x => x.id === tid);
-  return newSession({ titre: t.titre, joueurs: t.joueurs, but: t.items.reduce((a, i) => a + i[1], 0),
+  return newSession({ titre: t.titre, theme: t.theme || '', joueurs: t.joueurs, but: t.items.reduce((a, i) => a + i[1], 0),
     items: t.items.map(([ex, min, note, nom]) => ({ ex, min, note: note || '', nom: nom || BASE.get(ex)?.nom || '' })) });
 }
 export function addItem(s, exId, nom = '') {
   const x = getEx(exId);
   s.items.push({ id: uid(), ex: x ? x.id : '', nom: x ? x.nom : nom || 'Bloc libre', min: x ? x.min : 5, note: '' });
+  touch(s);
+}
+
+/* ---------- Proposition de séance ---------- */
+export const AGES = { '8-9': [8, 9], '10-12': [10, 12] };
+export const fitsAge = (x, a) => !a || Math.min(x.age[1], AGES[a][1]) - Math.max(x.age[0], AGES[a][0]) >= 1;
+const PLAN = {
+  45: [['E', 10], ['A', 15], ['J', 15], ['R', 5]],
+  60: [['E', 10], ['A', 20], ['J', 25], ['R', 5]],
+  75: [['E', 15], ['A', 15], ['A', 15], ['J', 20], ['R', 10]],
+  90: [['E', 15], ['A', 20], ['A', 20], ['J', 25], ['R', 10]],
+  105: [['E', 15], ['A', 20], ['A', 20], ['V', 15], ['J', 25], ['R', 10]],
+  120: [['E', 20], ['A', 20], ['A', 20], ['V', 20], ['J', 30], ['R', 10]],
+};
+// Remplit la séance selon son thème, sa durée visée, l'effectif et l'âge. Les blocs déjà proposés sont évités.
+export function propose(s) {
+  const key = Object.keys(PLAN).map(Number).filter(k => k <= s.but).pop() || 45, extra = Math.max(0, Math.min(10, s.but - key));
+  const before = new Set(s.items.map(i => i.ex)), used = new Set();
+  const recent = new Set([...S.seances].filter(o => o !== s).sort((a, b) => b.maj - a.maj).slice(0, 3).flatMap(o => o.items.map(i => i.ex)));
+  const pick = (part, min) => {
+    const all = allExercises().filter(x => x.part === part && !used.has(x.id));
+    const ok = all.filter(x => fitsAge(x, s.age) && !(s.joueurs && x.nmin > s.joueurs));
+    const pool = [ok.filter(x => x.skills.includes(s.theme)), part === 'E' ? ok.filter(x => x.skills.includes(EXTRAS[0])) : ok.filter(x => !x.skills.some(k => THEMES.includes(k))), ok, all].find(l => l.length);
+    if (!pool) return null;
+    const score = x => { const k = x.skills.indexOf(s.theme); return (k < 0 ? 0 : k === 0 ? 3 : k === 1 ? 2.3 : 1.6) - Math.abs(x.min - min) / 10 + (S.favoris.includes(x.id) ? .6 : 0) - (before.has(x.id) ? 2.5 : 0) - (recent.has(x.id) ? 1 : 0) + Math.random() * 1.2; };
+    const best = pool.map(x => [score(x), x]).sort((a, b) => b[0] - a[0])[0][1];
+    used.add(best.id);
+    return { id: uid(), ex: best.id, nom: best.nom, min: min + (part === 'J' ? extra : 0), note: '' };
+  };
+  s.items = PLAN[key].map(([p, m]) => pick(p, m)).filter(Boolean);
+  if (S.run?.sid === s.id) S.run = null;
   touch(s);
 }
 export const touch = o => { o.maj = Date.now(); save(); };

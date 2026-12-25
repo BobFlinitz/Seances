@@ -6,6 +6,7 @@ import zlib from 'zlib';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { DIAGRAMS } from './diagrams.mjs';
+import { THEMES, EXTRAS, themesOf, MIN_PLAYERS } from './themes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MD = path.resolve(ROOT, '../../Entrainements/exercices-8-12-ans.md');
@@ -28,17 +29,6 @@ function minutes(d) {
   m = d.match(/(\d+)(?:-(\d+))? min/);
   return m ? +(m[2] || m[1]) : 10;
 }
-const SKILLS = [
-  ['Conduite', /conduite|conduire|diriger le ballon|toucher de balle/i],
-  ['Dribble et 1c1', /dribbl|duel|1 c 1|1 contre 1|feinte|éliminer|protection|éviter un défenseur|corps obstacle/i],
-  ['Passe', /passe(?!r par)|une-deux|conservation|remise|contrôle|prise de balle/i],
-  ['Tir', /\btirs?\b|frappe|finition|conclure|marquer/i],
-  ['Jeu collectif', /collectif|largeur|supériorité|ensemble|démarqu|partenaire|occupation|agrandir l'espace|jeu libre|jeu global|jeu en zones|adapter son jeu|combinaison|tout le monde/i],
-  ['Défense', /défens|défendre|pressing|récupération|cadrer|interception|empêcher/i],
-  ['Coordination', /coordination|motricité|agil|saut|équilibre|obstacles|corde|déplacement|perception|quatre pattes|combats/i],
-  ['Vitesse et réaction', /réaction|vitesse|poursuite|vivacité|rapidité/i],
-  ['Jonglage', /jongl|manipulation|adresse/i],
-];
 const GEAR = [
   ['Ballons', /ballon|balle/i], ['Plots ou assiettes', /plot|cône|assiette|coupelle|borne/i], ['Chasubles', /chasuble/i],
   ['Buts', /(?<!petits? )\bbuts?\b(?! mobiles| triangulaire)|(?<!petites? )cages?/i], ['Petits buts', /petits? buts?|petites? cages?/i],
@@ -84,8 +74,9 @@ for (const [id, nom, body] of blocks) {
   x.theme = (x.theme || '').replace(/ · .*$/, '');
   x.min = minutes(x.duree || '');
   x.age = ages(id, x);
-  x.skills = SKILLS.filter(([, re]) => re.test(x.theme + ' ' + x.nom)).map(s => s[0]);
-  if (!x.skills.length) x.skills = [{ V: 'Coordination', J: 'Jeu collectif', R: 'Récupération' }[x.part] || 'Coordination'];
+  if (x.terrain) x.terrain = x.terrain.replace(/^Non précisé, /, 'Taille libre : ');
+  x.skills = themesOf(id);
+  if (MIN_PLAYERS[id]) x.nmin = MIN_PLAYERS[id];
   const g = x.materiel || GEAR_DEFAULT[id] || '';
   x.gear = GEAR.filter(([, re]) => re.test(g)).map(s => s[0]);
   if (DIAGRAMS[id]) x.d = DIAGRAMS[id];
@@ -102,24 +93,27 @@ const ids = new Set(list.map(x => x.id));
 for (const k of Object.keys(DIAGRAMS)) if (!ids.has(k)) throw new Error('Schéma sans exercice : ' + k);
 
 const TEMPLATES = [
-  { id: 'S1', titre: 'Se créer des occasions de but', cat: 'E', joueurs: 14, items: [
+  { id: 'S1', theme: 'Largeur et profondeur', titre: 'Se créer des occasions de but', cat: 'E', joueurs: 14, items: [
     ['E2', 10], ['E3', 10, '3 voleurs qui attendent leur tour'],
     ['A6', 20, '3 min libres, puis travail de la largeur et de la profondeur, puis 3 min sans arrêt en comptant les buts'],
     ['V3', 20, 'Finir par une course par équipes de 3 sur 10 m'], ['J9', 20, '7 parties de 3 min'], ['R4', 10]] },
-  { id: 'S2', titre: 'Dribbler', cat: 'F', joueurs: 14, items: [
+  { id: 'S2', theme: 'Dribble, feintes et 1 contre 1', titre: 'Dribbler', cat: 'F', joueurs: 14, items: [
     ['E1', 20], ['A3', 20, '2 ateliers de 7, puis concours de 4 essais chacun'],
     ['E4', 20, '3 chasseurs, défi en moins de 2 min'], ['J1', 20, '7 parties de 3 min, avec 1 c 1 et 2 c 2 à côté'], ['R2', 10]] },
-  { id: 'S3', titre: 'La passe : jeu, technique, jeu', cat: '', joueurs: 12, items: [
+  { id: 'S3', theme: 'Passe et contrôle', titre: 'La passe : jeu, technique, jeu', cat: '', joueurs: 12, items: [
     ['E12', 15], ['A24', 15], ['J11', 20], ['', 20, 'Rotation des postes', 'Match libre'], ['R3', 5]] },
   { id: 'S4', titre: 'Quatre ateliers en rotation', cat: 'E', joueurs: 16, items: [
     ['V5', 10, 'Atelier A'], ['E16', 10, 'Atelier A'], ['E17', 10, 'Atelier B'], ['V9', 10, 'Atelier B'],
     ['A36', 20, 'Atelier C'], ['J12', 20, 'Atelier D, à 7 c 7']] },
 ];
+for (const t of TEMPLATES) if (t.theme && !THEMES.includes(t.theme)) throw new Error('Thème du modèle : ' + t.theme);
 for (const t of TEMPLATES) for (const [e] of t.items) if (e && !ids.has(e)) throw new Error('Modèle : ' + e);
 
 fs.writeFileSync(path.join(ROOT, 'js/data.js'),
   '// Fichier généré par tools/build.mjs : ne pas modifier à la main.\n' +
   'export const EXERCISES = ' + JSON.stringify(list, null, 1) + ';\n' +
+  'export const THEMES = ' + JSON.stringify(THEMES) + ';\n' +
+  'export const EXTRAS = ' + JSON.stringify(EXTRAS) + ';\n' +
   'export const TEMPLATES = ' + JSON.stringify(TEMPLATES) + ';\n');
 
 /* ---------- Icônes (iOS exige du PNG) ---------- */

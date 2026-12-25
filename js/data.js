@@ -17,9 +17,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Conduite",
-   "Coordination",
-   "Vitesse et réaction"
+   "Conduite de balle",
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -46,7 +45,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Conduite"
+   "Conduite de balle"
   ],
   "gear": [
    "Ballons"
@@ -71,9 +70,9 @@ export const EXERCISES = [
    11
   ],
   "skills": [
-   "Conduite",
-   "Dribble et 1c1",
-   "Défense"
+   "Protéger et conserver le ballon",
+   "Conduite de balle",
+   "Défendre et récupérer le ballon"
   ],
   "gear": [
    "Ballons",
@@ -99,7 +98,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Vitesse et réaction"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Chasubles"
@@ -123,8 +122,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Coordination",
-   "Vitesse et réaction"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -150,8 +148,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Coordination"
+   "Coordination et vitesse",
+   "Passe et contrôle"
   ],
   "gear": [
    "Plots ou assiettes",
@@ -179,9 +177,11 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Défense"
+   "Protéger et conserver le ballon",
+   "Passe et contrôle",
+   "Défendre et récupérer le ballon"
   ],
+  "nmin": 6,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -205,8 +205,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Tir"
+   "Passe et contrôle",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -232,7 +232,7 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Conduite"
+   "Conduite de balle"
   ],
   "gear": [
    "Ballons",
@@ -258,9 +258,9 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Conduite",
-   "Dribble et 1c1",
-   "Défense"
+   "Conduite de balle",
+   "Dribble, feintes et 1 contre 1",
+   "Protéger et conserver le ballon"
   ],
   "gear": [
    "Ballons",
@@ -286,8 +286,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Jeu collectif"
+   "Passe et contrôle",
+   "Se démarquer et jouer en supériorité"
   ],
   "gear": [
    "Ballons",
@@ -313,8 +313,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Conduite"
+   "Conduite de balle"
   ],
+  "nmin": 8,
   "gear": [
    "Ballons",
    "Chasubles"
@@ -338,8 +339,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Coordination",
-   "Vitesse et réaction"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -365,7 +365,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Coordination"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Plots ou assiettes",
@@ -390,8 +390,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Vitesse et réaction"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Plots ou assiettes"
@@ -415,7 +414,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Vitesse et réaction"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Plots ou assiettes",
@@ -430,7 +429,7 @@ export const EXERCISES = [
   "nom": "Ramener les ballons dans sa zone",
   "theme": "Conduite de balle, notion de cible",
   "joueurs": "2 à 4 équipes (une par zone)",
-  "terrain": "Non précisé, une zone (carré ou cerceau) par équipe et une réserve de ballons au centre",
+  "terrain": "Taille libre : une zone (carré ou cerceau) par équipe et une réserve de ballons au centre",
   "materiel": "Beaucoup de ballons, plots ou cerceaux pour les zones",
   "deroulement": "Au signal, tous les joueurs partent en même temps chercher des ballons au centre et les ramènent dans leur zone en conduite de balle. Chaque ballon dans la zone vaut 1 point. Une manche ne dure pas plus d'une minute.",
   "variantes": "Jouer à la main pour les plus jeunes ; ajouter des obstacles ou imposer un itinéraire à l'aller ou au retour ; autoriser à prendre des ballons dans les zones adverses.",
@@ -441,7 +440,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Conduite"
+   "Conduite de balle",
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -467,9 +467,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Tir",
-   "Défense"
+   "Marquer des buts",
+   "Dribble, feintes et 1 contre 1",
+   "Défendre et récupérer le ballon"
   ],
   "gear": [
    "Ballons",
@@ -495,7 +495,7 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Dribble et 1c1"
+   "Dribble, feintes et 1 contre 1"
   ],
   "gear": [
    "Ballons",
@@ -520,9 +520,9 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Conduite",
-   "Dribble et 1c1",
-   "Tir"
+   "Protéger et conserver le ballon",
+   "Conduite de balle",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -549,8 +549,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Tir"
+   "Passe et contrôle",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -577,7 +577,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Jeu collectif"
+   "Se démarquer et jouer en supériorité",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -603,8 +604,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Largeur et profondeur",
+   "Se démarquer et jouer en supériorité"
   ],
+  "nmin": 10,
   "gear": [
    "Plots ou assiettes",
    "Chasubles",
@@ -630,9 +633,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Conduite",
-   "Passe",
-   "Tir"
+   "Conduite de balle",
+   "Passe et contrôle",
+   "Marquer des buts"
   ],
   "gear": [
    "Plots ou assiettes",
@@ -657,8 +660,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Tir",
-   "Jeu collectif"
+   "Marquer des buts",
+   "Se démarquer et jouer en supériorité"
   ],
   "gear": [
    "Ballons"
@@ -683,7 +686,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Dribble et 1c1"
+   "Dribble, feintes et 1 contre 1"
   ],
   "gear": [
    "Plots ou assiettes",
@@ -709,7 +712,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Tir"
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons"
@@ -731,8 +734,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Vitesse et réaction"
+   "Passe et contrôle"
   ],
   "gear": [
    "Ballons"
@@ -757,9 +759,8 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Tir",
-   "Défense"
+   "Marquer des buts",
+   "Défendre et récupérer le ballon"
   ],
   "gear": [
    "Ballons",
@@ -787,8 +788,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Tir"
+   "Marquer des buts",
+   "Dribble, feintes et 1 contre 1"
   ],
   "gear": [
    "Ballons",
@@ -815,9 +816,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Tir",
-   "Vitesse et réaction"
+   "Dribble, feintes et 1 contre 1",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -844,8 +844,9 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Défense"
+   "Dribble, feintes et 1 contre 1",
+   "Marquer des buts",
+   "Défendre et récupérer le ballon"
   ],
   "gear": [
    "Ballons",
@@ -872,8 +873,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Tir",
-   "Jeu collectif"
+   "Marquer des buts",
+   "Se démarquer et jouer en supériorité"
   ],
   "gear": [
    "Ballons",
@@ -901,8 +902,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Passe"
+   "Dribble, feintes et 1 contre 1",
+   "Passe et contrôle",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -929,9 +931,8 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Passe",
-   "Tir",
-   "Jeu collectif"
+   "Passe et contrôle",
+   "Se démarquer et jouer en supériorité"
   ],
   "gear": [
    "Ballons",
@@ -958,8 +959,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Jeu collectif",
-   "Défense"
+   "Se démarquer et jouer en supériorité",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -986,8 +987,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Largeur et profondeur",
+   "Se démarquer et jouer en supériorité"
   ],
+  "nmin": 8,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1014,9 +1017,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Tir",
-   "Jeu collectif"
+   "Se démarquer et jouer en supériorité",
+   "Largeur et profondeur"
   ],
+  "nmin": 10,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1043,9 +1047,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Tir",
-   "Jeu collectif"
+   "Se démarquer et jouer en supériorité"
   ],
+  "nmin": 10,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1072,8 +1076,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Jeu collectif"
+   "Protéger et conserver le ballon",
+   "Se démarquer et jouer en supériorité",
+   "Passe et contrôle"
   ],
   "gear": [
    "Ballons",
@@ -1098,7 +1103,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe"
+   "Passe et contrôle"
   ],
   "gear": [
    "Plots ou assiettes"
@@ -1122,8 +1127,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Se démarquer et jouer en supériorité",
+   "Largeur et profondeur"
   ],
+  "nmin": 6,
   "gear": [
    "Plots ou assiettes",
    "Chasubles",
@@ -1149,8 +1156,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Se démarquer et jouer en supériorité",
+   "Largeur et profondeur"
   ],
+  "nmin": 8,
   "gear": [
    "Chasubles",
    "Petits buts"
@@ -1163,7 +1172,7 @@ export const EXERCISES = [
   "nom": "Amener les ballons dans la zone d'arrivée",
   "theme": "Conduite, esquive, notion de cible et d'adversaire",
   "joueurs": "Une équipe d'attaquants avec un ballon chacun, quelques défenseurs",
-  "terrain": "Non précisé, une ligne de départ, des zones protégées sur le parcours et une zone d'arrivée au fond",
+  "terrain": "Taille libre : une ligne de départ, des zones protégées sur le parcours et une zone d'arrivée au fond",
   "materiel": "Ballons, plots, cerceaux ou zones pour les zones protégées",
   "deroulement": "Les attaquants partent tous ensemble et doivent amener le plus de ballons possible dans la zone d'arrivée, sans se faire toucher par les défenseurs. Dans une zone protégée, on ne peut pas être touché, mais on ne peut y rester que 5 secondes. Un joueur touché repart après avoir posé un pied derrière la ligne de départ. Chaque ballon déposé dans la zone d'arrivée vaut 1 point, et une manche dure au maximum une minute.",
   "variantes": "Jouer à la main, les défenseurs touchant le porteur ; supprimer les zones protégées ; autoriser les passes entre attaquants.",
@@ -1174,7 +1183,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Conduite"
+   "Conduite de balle",
+   "Dribble, feintes et 1 contre 1"
   ],
   "gear": [
    "Ballons",
@@ -1200,7 +1210,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Dribble et 1c1"
+   "Dribble, feintes et 1 contre 1"
   ],
   "gear": [
    "Ballons",
@@ -1214,7 +1224,7 @@ export const EXERCISES = [
   "nom": "Frapper avant la ligne",
   "theme": "Vivacité, conduite et frappe",
   "joueurs": "Petits groupes, l'éducateur passe",
-  "terrain": "Non précisé, une ligne de frappe devant un but, une petite porte décalée",
+  "terrain": "Taille libre : une ligne de frappe devant un but, une petite porte décalée",
   "materiel": "But, ballons, plots pour la ligne et la porte, obstacles",
   "deroulement": "La passe de l'éducateur déclenche le sprint du joueur. S'il arrive à frapper avant la ligne et marque, il gagne 3 points. S'il est trop tard, il doit conduire le ballon à travers une petite porte, puis marquer de l'intérieur du pied au ras d'un poteau, pour 1 point.",
   "variantes": "Ajouter des obstacles (portes, appuis) sur le parcours ; changer la position du passeur, par exemple face au joueur ; lancer le ballon à la main et demander une volée ou une demi-volée, avant ou pendant le deuxième rebond.",
@@ -1226,9 +1236,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Conduite",
-   "Tir",
-   "Vitesse et réaction"
+   "Marquer des buts",
+   "Conduite de balle"
   ],
   "gear": [
    "Ballons",
@@ -1254,9 +1263,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Tir",
-   "Vitesse et réaction"
+   "Dribble, feintes et 1 contre 1",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -1282,8 +1290,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Tir",
-   "Jeu collectif"
+   "Se démarquer et jouer en supériorité",
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -1309,7 +1317,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Dribble et 1c1"
+   "Protéger et conserver le ballon",
+   "Dribble, feintes et 1 contre 1"
   ],
   "gear": [
    "Ballons",
@@ -1324,7 +1333,7 @@ export const EXERCISES = [
   "nom": "Passes courtes dans les portes",
   "theme": "Passe courte, prise d'information",
   "joueurs": "Par deux ou petits groupes",
-  "terrain": "Non précisé, une zone parsemée de portes",
+  "terrain": "Taille libre : une zone parsemée de portes",
   "materiel": "Plots pour les portes, ballons",
   "deroulement": "Les joueurs se déplacent et se passent le ballon au sol en le faisant passer dans les portes. Chaque passe réussie dans une porte vaut 1 point. On cherche à marquer le plus de points possible en 30 s.",
   "variantes": "Limiter le nombre de touches ; jouer du pied faible.",
@@ -1336,7 +1345,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe"
+   "Passe et contrôle"
   ],
   "gear": [
    "Ballons",
@@ -1350,7 +1359,7 @@ export const EXERCISES = [
   "nom": "Conduite de balle : atteindre le carré",
   "theme": "Conduite de balle, vitesse",
   "joueurs": "Duels, un attaquant contre un défenseur",
-  "terrain": "Non précisé, 2 carrés d'arrivée et une quille pour le défenseur",
+  "terrain": "Taille libre : 2 carrés d'arrivée et une quille pour le défenseur",
   "materiel": "Ballons, plots, quilles",
   "deroulement": "L'attaquant donne le départ et doit immobiliser le ballon dans l'un des deux carrés. Le défenseur doit d'abord toucher une quille avant de pouvoir poursuivre l'attaquant. L'attaquant marque 1 point s'il atteint un carré, le défenseur 1 point s'il le touche avant.",
   "variantes": "Jouer pied fort ou pied faible ; rapprocher le défenseur pour compliquer la tâche ; faire partir le défenseur dans le dos de l'attaquant ; finir par un tir en cas de réussite.",
@@ -1361,8 +1370,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Conduite",
-   "Vitesse et réaction"
+   "Conduite de balle",
+   "Dribble, feintes et 1 contre 1"
   ],
   "gear": [
    "Ballons",
@@ -1377,7 +1386,7 @@ export const EXERCISES = [
   "nom": "Les tirs avec gardien en mouvement",
   "theme": "Contrôle, tir, gardien",
   "joueurs": "2 équipes en compétition, un gardien",
-  "terrain": "Non précisé, un carré de réception devant un but, 2 bornes près du but",
+  "terrain": "Taille libre : un carré de réception devant un but, 2 bornes près du but",
   "materiel": "But, ballons, plots",
   "deroulement": "Le tireur reçoit une passe dans le carré, en sort et tire au but, en 3 touches au maximum, avec un ballon toujours en mouvement. Au moment où le tireur contrôle, le gardien doit aller toucher l'une des deux bornes avant de pouvoir revenir arrêter le tir. Un but vaut 1 point, un tir non cadré coûte 1 point. On joue des séquences de 3 min ou un nombre fixé de ballons.",
   "variantes": "Jouer sans contrôle, sur un centre en retrait (le gardien se déplace pendant le centre) ; jouer du pied faible ; 1 point de bonus pour deux buts de suite.",
@@ -1389,8 +1398,8 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Tir"
+   "Marquer des buts",
+   "Passe et contrôle"
   ],
   "gear": [
    "Ballons",
@@ -1405,7 +1414,7 @@ export const EXERCISES = [
   "nom": "Fixer et éliminer (2 c 1 par zones)",
   "theme": "2 c 1, fixer, passe ou dribble",
   "joueurs": "Attaquants par deux, défenseurs fixes dans leurs zones",
-  "terrain": "Non précisé, des zones hachurées successives puis une zone de finition devant un but",
+  "terrain": "Taille libre : des zones hachurées successives puis une zone de finition devant un but",
   "materiel": "Ballons, plots, but",
   "deroulement": "Les deux attaquants progressent ballon au sol et doivent éliminer, par une passe ou un dribble, les défenseurs qui restent chacun dans sa zone. Un ballon maîtrisé dans la zone de finition vaut 1 point, un but 1 point de plus. On joue 10 ballons, soit 20 points au maximum.",
   "variantes": "Marquer en moins de 15 s ; autoriser le premier défenseur éliminé à revenir défendre jusqu'à la fin de l'action.",
@@ -1417,8 +1426,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Passe"
+   "Se démarquer et jouer en supériorité",
+   "Dribble, feintes et 1 contre 1",
+   "Passe et contrôle"
   ],
   "gear": [
    "Ballons",
@@ -1445,7 +1455,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Défense"
+   "Défendre et récupérer le ballon"
   ],
   "gear": [
    "Ballons",
@@ -1467,8 +1477,9 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Dribble et 1c1"
+   "Dribble, feintes et 1 contre 1"
   ],
+  "nmin": 12,
   "gear": [
    "Ballons",
    "Chasubles",
@@ -1490,8 +1501,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Largeur et profondeur"
   ],
+  "nmin": 12,
   "gear": [
    "Ballons",
    "Chasubles",
@@ -1514,8 +1526,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Défendre et récupérer le ballon",
+   "Se démarquer et jouer en supériorité"
   ],
+  "nmin": 12,
   "gear": [
    "Ballons",
    "Chasubles",
@@ -1535,9 +1549,8 @@ export const EXERCISES = [
    8,
    12
   ],
-  "skills": [
-   "Jeu collectif"
-  ],
+  "skills": [],
+  "nmin": 8,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1559,8 +1572,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Dribble, feintes et 1 contre 1"
   ],
+  "nmin": 14,
   "gear": [
    "Ballons",
    "Chasubles",
@@ -1581,9 +1595,8 @@ export const EXERCISES = [
    11,
    12
   ],
-  "skills": [
-   "Jeu collectif"
-  ],
+  "skills": [],
+  "nmin": 16,
   "gear": [
    "Ballons",
    "Chasubles",
@@ -1607,9 +1620,8 @@ export const EXERCISES = [
    8,
    10
   ],
-  "skills": [
-   "Jeu collectif"
-  ],
+  "skills": [],
+  "nmin": 8,
   "gear": [
    "Ballons",
    "Chasubles",
@@ -1633,9 +1645,8 @@ export const EXERCISES = [
    8,
    9
   ],
-  "skills": [
-   "Jeu collectif"
-  ],
+  "skills": [],
+  "nmin": 14,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1662,10 +1673,11 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Dribble et 1c1",
-   "Tir",
-   "Jeu collectif"
+   "Marquer des buts",
+   "Largeur et profondeur",
+   "Dribble, feintes et 1 contre 1"
   ],
+  "nmin": 14,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1693,8 +1705,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Largeur et profondeur",
+   "Passe et contrôle"
   ],
+  "nmin": 12,
   "gear": [
    "Plots ou assiettes",
    "Chasubles",
@@ -1720,9 +1734,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Jeu collectif"
+   "Passe et contrôle",
+   "Se démarquer et jouer en supériorité"
   ],
+  "nmin": 12,
   "gear": [
    "Plots ou assiettes",
    "Chasubles"
@@ -1735,7 +1750,7 @@ export const EXERCISES = [
   "nom": "Match « prises de balle » (interdit en une touche)",
   "theme": "Contrôle et enchaînement, jeu global",
   "joueurs": "2 équipes avec gardiens",
-  "terrain": "Non précisé, petit terrain avec 2 buts",
+  "terrain": "Taille libre : petit terrain avec 2 buts",
   "materiel": "2 buts, chasubles, ballons",
   "deroulement": "Match où il est interdit de jouer en une touche, pour obliger chaque joueur à contrôler avant d'enchaîner. On marque par un but ou par un « stop-balle » (ballon arrêté derrière la ligne adverse). Les gardiens relancent obligatoirement à la main.",
   "variantes": "Ajouter un joker offensif pour faciliter le jeu.",
@@ -1746,9 +1761,9 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe",
-   "Jeu collectif"
+   "Passe et contrôle"
   ],
+  "nmin": 8,
   "gear": [
    "Ballons",
    "Chasubles",
@@ -1762,7 +1777,7 @@ export const EXERCISES = [
   "nom": "Jeu des prénoms (sans ballon)",
   "theme": "Agrandir l'espace, démarquage, prise d'information",
   "joueurs": "2 équipes",
-  "terrain": "Non précisé, avec une zone d'en-but de chaque côté (zones à 1 point et à 3 points)",
+  "terrain": "Taille libre : avec une zone d'en-but de chaque côté (zones à 1 point et à 3 points)",
   "materiel": "Plots, chasubles, ballon pour la variante",
   "deroulement": "On joue sans ballon : la passe est simulée. Le porteur lève le bras et « passe » le ballon en criant le prénom d'un partenaire. Le porteur qui atteint la zone d'en-but sans être touché marque 1 ou 3 points selon la zone. Un défenseur récupère le ballon en touchant le porteur ; le joueur de son équipe le plus proche de sa propre ligne devient alors porteur.",
   "variantes": "Interdire la passe si un adversaire se trouve entre le porteur et le receveur ; jouer avec le hors-jeu ; interdire les passes « impossibles » ; jouer avec un vrai ballon au pied.",
@@ -1774,8 +1789,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jeu collectif"
+   "Se démarquer et jouer en supériorité",
+   "Largeur et profondeur"
   ],
+  "nmin": 8,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1801,9 +1818,10 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Conduite",
-   "Jeu collectif"
+   "Conduite de balle",
+   "Largeur et profondeur"
   ],
+  "nmin": 10,
   "gear": [
    "Ballons",
    "Plots ou assiettes",
@@ -1827,7 +1845,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Coordination"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -1850,7 +1868,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Coordination"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -1871,7 +1889,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Coordination"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Cordes"
@@ -1890,7 +1908,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Jonglage"
+   "Jonglage et adresse"
   ],
   "gear": [
    "Ballons"
@@ -1909,7 +1927,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Coordination"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Plots ou assiettes",
@@ -1936,7 +1954,7 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Coordination"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -1962,8 +1980,7 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Coordination",
-   "Vitesse et réaction"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Plots ou assiettes"
@@ -1988,8 +2005,7 @@ export const EXERCISES = [
    9
   ],
   "skills": [
-   "Coordination",
-   "Vitesse et réaction"
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -2015,7 +2031,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jonglage"
+   "Jonglage et adresse"
   ],
   "gear": [
    "Ballons",
@@ -2039,7 +2055,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Jonglage"
+   "Jonglage et adresse"
   ],
   "gear": [
    "Ballons",
@@ -2063,8 +2079,8 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Passe",
-   "Coordination"
+   "Passe et contrôle",
+   "Coordination et vitesse"
   ],
   "gear": [
    "Ballons",
@@ -2085,9 +2101,7 @@ export const EXERCISES = [
    9,
    12
   ],
-  "skills": [
-   "Récupération"
-  ],
+  "skills": [],
   "gear": [
    "Ballons"
   ]
@@ -2105,7 +2119,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Tir"
+   "Marquer des buts"
   ],
   "gear": [
    "Ballons",
@@ -2124,9 +2138,7 @@ export const EXERCISES = [
    8,
    12
   ],
-  "skills": [
-   "Récupération"
-  ],
+  "skills": [],
   "gear": []
  },
  {
@@ -2146,7 +2158,7 @@ export const EXERCISES = [
    12
   ],
   "skills": [
-   "Passe"
+   "Passe et contrôle"
   ],
   "gear": [
    "Ballons",
@@ -2171,7 +2183,7 @@ export const EXERCISES = [
    10
   ],
   "skills": [
-   "Jonglage"
+   "Jonglage et adresse"
   ],
   "gear": [
    "Ballons",
@@ -2181,4 +2193,6 @@ export const EXERCISES = [
   "d": "b14,20 o18,23 c74,14 c74,28 b14,50 o18,53 h58,50 b14,80 o18,83 Z96,70,20,20 P20,20,82,20 P20,50,54,50 P20,80,104,80 L6,35,144,35 L6,65,144,65"
  }
 ];
-export const TEMPLATES = [{"id":"S1","titre":"Se créer des occasions de but","cat":"E","joueurs":14,"items":[["E2",10],["E3",10,"3 voleurs qui attendent leur tour"],["A6",20,"3 min libres, puis travail de la largeur et de la profondeur, puis 3 min sans arrêt en comptant les buts"],["V3",20,"Finir par une course par équipes de 3 sur 10 m"],["J9",20,"7 parties de 3 min"],["R4",10]]},{"id":"S2","titre":"Dribbler","cat":"F","joueurs":14,"items":[["E1",20],["A3",20,"2 ateliers de 7, puis concours de 4 essais chacun"],["E4",20,"3 chasseurs, défi en moins de 2 min"],["J1",20,"7 parties de 3 min, avec 1 c 1 et 2 c 2 à côté"],["R2",10]]},{"id":"S3","titre":"La passe : jeu, technique, jeu","cat":"","joueurs":12,"items":[["E12",15],["A24",15],["J11",20],["",20,"Rotation des postes","Match libre"],["R3",5]]},{"id":"S4","titre":"Quatre ateliers en rotation","cat":"E","joueurs":16,"items":[["V5",10,"Atelier A"],["E16",10,"Atelier A"],["E17",10,"Atelier B"],["V9",10,"Atelier B"],["A36",20,"Atelier C"],["J12",20,"Atelier D, à 7 c 7"]]}];
+export const THEMES = ["Conduite de balle","Dribble, feintes et 1 contre 1","Protéger et conserver le ballon","Passe et contrôle","Se démarquer et jouer en supériorité","Largeur et profondeur","Marquer des buts","Défendre et récupérer le ballon"];
+export const EXTRAS = ["Coordination et vitesse","Jonglage et adresse"];
+export const TEMPLATES = [{"id":"S1","theme":"Largeur et profondeur","titre":"Se créer des occasions de but","cat":"E","joueurs":14,"items":[["E2",10],["E3",10,"3 voleurs qui attendent leur tour"],["A6",20,"3 min libres, puis travail de la largeur et de la profondeur, puis 3 min sans arrêt en comptant les buts"],["V3",20,"Finir par une course par équipes de 3 sur 10 m"],["J9",20,"7 parties de 3 min"],["R4",10]]},{"id":"S2","theme":"Dribble, feintes et 1 contre 1","titre":"Dribbler","cat":"F","joueurs":14,"items":[["E1",20],["A3",20,"2 ateliers de 7, puis concours de 4 essais chacun"],["E4",20,"3 chasseurs, défi en moins de 2 min"],["J1",20,"7 parties de 3 min, avec 1 c 1 et 2 c 2 à côté"],["R2",10]]},{"id":"S3","theme":"Passe et contrôle","titre":"La passe : jeu, technique, jeu","cat":"","joueurs":12,"items":[["E12",15],["A24",15],["J11",20],["",20,"Rotation des postes","Match libre"],["R3",5]]},{"id":"S4","titre":"Quatre ateliers en rotation","cat":"E","joueurs":16,"items":[["V5",10,"Atelier A"],["E16",10,"Atelier A"],["E17",10,"Atelier B"],["V9",10,"Atelier B"],["A36",20,"Atelier C"],["J12",20,"Atelier D, à 7 c 7"]]}];

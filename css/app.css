@@ -109,7 +109,7 @@ fieldset { border: 0; padding: 0; margin: 16px 0; } legend { font-size: .875rem;
 .count { color: var(--soft); font-size: .875rem; margin: 14px 0 6px; }
 .rows { list-style: none; display: grid; gap: 8px; }
 .rows li { display: flex; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; padding-right: 8px; content-visibility: auto; contain-intrinsic-size: auto 86px; }
-.rows li:not(.none)::before { content: ''; width: 7px; align-self: stretch; background: var(--c); flex: none; }
+.rows li:not(.none, .sep)::before { content: ''; width: 7px; align-self: stretch; background: var(--c); flex: none; }
 .rows a { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; padding: 8px; }
 .rows strong { font-weight: 600; display: block; } .rows small { font-size: .84rem; }
 .rows .fav { color: #b88700; } .rows .fav .ic { width: 1.2rem; fill: currentColor; }
@@ -186,3 +186,13 @@ label.btn { font-size: 1rem; color: var(--ink); cursor: pointer; }
 .bin { visibility: hidden; position: absolute; inset: 0 0 0 auto; display: flex; align-items: center; padding-right: 18px; color: #fff; font-weight: 600; opacity: .75; }
 .swipe .bin, .armed .bin { visibility: visible; }
 .armed .bin { opacity: 1; font-size: 1.1rem; }
+
+/* Thèmes de séance */
+.fields.theme { grid-template-columns: 1fr 7.6rem; margin-top: 10px; }
+.fields.lib { grid-template-columns: 1fr 1fr; } .fields.lib label:first-child { grid-column: 1 / -1; }
+#fill .btn { margin-bottom: 4px; }
+.themes { margin: 0 0 14px; } .themes li { font-size: .875rem; }
+.rows .sep { background: none; border: 0; border-radius: 0; padding: 14px 0 0; justify-content: space-between; align-items: baseline; contain-intrinsic-size: auto 40px; }
+.rows .sep h2 { font: 700 1.2rem/1.2 var(--num); } .rows .sep span { color: var(--soft); font-size: .875rem; }
+.rows .sep:first-child { padding-top: 0; }
+.btn:disabled { opacity: .45; cursor: default; }
