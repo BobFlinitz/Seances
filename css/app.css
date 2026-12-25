@@ -92,7 +92,7 @@ fieldset { border: 0; padding: 0; margin: 16px 0; } legend { font-size: .875rem;
 .sum { margin: 16px 0 4px; } .sum p { display: flex; align-items: baseline; gap: 6px; } .sum b { font: 700 2.1rem/1 var(--num); font-variant-numeric: tabular-nums; } .sum span { margin-left: auto; color: var(--soft); }
 .items { list-style: none; display: grid; gap: 8px; position: relative; }
 .items li { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.items li:not(.none)::before { content: ''; width: 7px; background: var(--c); flex: none; }
+.items.plain li::before, .items .slide::before { content: ''; width: 7px; background: var(--c); flex: none; }
 .items li > button, .items li > div { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; background: none; border: 0; padding: 12px 12px 12px 0; min-height: 56px; }
 .items.plain li > div { padding-left: 12px; }
 .items b { white-space: nowrap; font: 600 1.1rem/1 var(--num); font-variant-numeric: tabular-nums; }
@@ -176,3 +176,13 @@ dialog { border: 0; padding: 0; background: var(--bg); color: var(--ink); width:
 @media screen { select { -webkit-appearance: none; appearance: none; padding-right: 26px !important; background-image: linear-gradient(45deg, transparent 50%, var(--soft) 50%), linear-gradient(-45deg, transparent 50%, var(--soft) 50%); background-size: 6px 6px; background-position: right 15px center, right 10px center; background-repeat: no-repeat; text-overflow: ellipsis; } }
 .fields.three input, .fields.three select { padding-left: 10px; }
 label.btn { font-size: 1rem; color: var(--ink); cursor: pointer; }
+
+/* Bloc de séance : la partie visible glisse et découvre « Supprimer ». */
+.items li { position: relative; }
+.items .swipe, .items .armed { background: #b3261e; }
+.items li > .slide { flex: 1; min-width: 0; display: flex; align-items: stretch; gap: 0; padding: 0; position: relative; background: var(--card); touch-action: pan-y; transition: transform .16s ease-out; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.items .swipe > .slide { transition: none; }
+.items .slide > button { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; text-align: left; background: none; border: 0; padding: 12px 12px 12px 0; min-height: 56px; }
+.bin { visibility: hidden; position: absolute; inset: 0 0 0 auto; display: flex; align-items: center; padding-right: 18px; color: #fff; font-weight: 600; opacity: .75; }
+.swipe .bin, .armed .bin { visibility: visible; }
+.armed .bin { opacity: 1; font-size: 1.1rem; }

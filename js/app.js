@@ -60,6 +60,8 @@ function render() {
   ROUTES[r](...args);
   scrollTo(0, scrolls.get(location.hash) || 0);
 }
+// Redessine l'écran sans perdre la position de défilement.
+function refresh() { const y = scrollY; render(); scrollTo(0, y); }
 addEventListener('hashchange', () => { scrolls.set(lastHash, lastScroll); lastHash = location.hash; depth++; render(); });
 let lastScroll = 0;
 addEventListener('scroll', () => { lastScroll = scrollY; }, { passive: true });
@@ -117,7 +119,7 @@ function vSession(sid) {
       <label>Durée visée<select data-f="but">${[...new Set([45, 60, 75, 80, 90, 105, 120, s.but])].sort((a, b) => a - b).map(m => `<option value="${m}"${m === s.but ? ' selected' : ''}>${m} min</option>`).join('')}</select></label>
     </div>
     <div class="sum" id="sum"></div>
-    <ol class="items" id="items"></ol>
+    <ol class="items" id="items"></ol><p class="hint" id="swipehint">Glisse un bloc vers la gauche pour le supprimer.</p>
     <div class="row">${btn('goto:#/ajouter/' + sid, 'Exercice', 'primary grow', 'plus')}${btn('free:' + sid, 'Bloc libre', 'grow', 'plus')}</div>
     <div id="gear">${gear.length ? `<h2 class="group">Matériel</h2><ul class="chips-static">${gear.map(g => `<li>${esc(g)}</li>`).join('')}</ul>` : ''}</div>
     <label class="group block">Notes<textarea data-f="notes" rows="3" placeholder="Remarques, présences, bilan">${esc(s.notes)}</textarea></label>
@@ -134,16 +136,56 @@ function vSession(sid) {
 }
 function drawSum(s) {
   $('#sum').innerHTML = `<p><b>${total(s)}</b> min <span>${balance(s)}</span></p>${timeline(s)}`;
-  $('.dock').hidden = !s.items.length;
+  $('.dock').hidden = $('#swipehint').hidden = !s.items.length;
 }
 function drawItems(s) {
   drawSum(s);
   let t = 0;
   $('#items').innerHTML = s.items.map(i => {
     const at = t; t += i.min;
-    return `<li class="p-${partOf(i)}" data-id="${esc(i.id)}"><span class="grip" title="Glisser pour déplacer">${ic('grip')}</span><button type="button" data-a="item:${s.id}:${esc(i.id)}"><span class="at">${at}'</span><span class="nm">${esc(itemName(i))}${i.note ? `<small>${esc(i.note)}</small>` : ''}</span><b>${i.min} min</b></button></li>`;
+    return `<li class="p-${partOf(i)}" data-id="${esc(i.id)}"><span class="bin" aria-hidden="true">Supprimer</span><div class="slide"><span class="grip" title="Glisser pour déplacer">${ic('grip')}</span><button type="button" data-a="item:${s.id}:${esc(i.id)}"><span class="at">${at}'</span><span class="nm">${esc(itemName(i))}${i.note ? `<small>${esc(i.note)}</small>` : ''}</span><b>${i.min} min</b></button></div></li>`;
   }).join('') || '<li class="none">Ajoute un premier exercice depuis la bibliothèque.</li>';
   $$('#items .grip').forEach(g => { g.onpointerdown = e => dragItem(e, s); });
+  $$('#items .slide').forEach(d => swipeItem(d, s));
+}
+// Glisser un bloc vers la gauche le supprime ; en dessous du seuil, il revient en place.
+function swipeItem(el, s) {
+  let g = null, swiped = false;
+  const li = el.parentElement;
+  el.onpointerdown = e => {
+    swiped = false;
+    if (g || e.target.closest('.grip') || (e.pointerType === 'mouse' && e.button)) return;
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, on: false };
+  };
+  el.onpointermove = e => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.on) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { g = null; return; }
+      if (dx > -10 || Math.abs(dx) < Math.abs(dy)) return;
+      g.on = swiped = true;
+      el.setPointerCapture(e.pointerId);
+      li.classList.add('swipe');
+    }
+    g.dx = Math.min(0, dx);
+    el.style.transform = `translateX(${g.dx}px)`;
+    li.classList.toggle('armed', -g.dx > el.offsetWidth * .4);
+  };
+  const end = e => {
+    if (!g || e.pointerId !== g.id) return;
+    const { dx, on, t } = g, fast = -dx > 60 && -dx / (e.timeStamp - t) > .6;
+    g = null;
+    if (!on) return;
+    li.classList.remove('swipe');
+    if (e.type === 'pointerup' && (fast || -dx > el.offsetWidth * .4)) {
+      li.classList.add('armed');
+      el.style.transform = 'translateX(-100%)';
+      setTimeout(() => A.rm(s.id, li.dataset.id), 160);
+    } else { el.style.transform = ''; li.classList.remove('armed'); }
+  };
+  el.onpointerup = el.onpointercancel = end;
+  // Le relâchement d'un glissement ne doit pas ouvrir le bloc.
+  li.addEventListener('click', e => { if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; } }, true);
 }
 function dragItem(e, s) {
   if (e.pointerType === 'mouse' && e.button) return;
@@ -171,7 +213,7 @@ function itemSheet(sid, iid) {
     ${x ? '' : `<label class="block">Nom du bloc<input data-i="nom" value="${esc(i.nom)}" maxlength="120"></label>`}
     <div class="stepper" role="group" aria-label="Durée"><button type="button" data-a="min:${sid}:${iid}:-5">−5</button><button type="button" data-a="min:${sid}:${iid}:-1">−1</button><output id="imin">${i.min} min</output><button type="button" data-a="min:${sid}:${iid}:1">+1</button><button type="button" data-a="min:${sid}:${iid}:5">+5</button></div>
     <label class="block">Note pour cette séance<textarea data-i="note" rows="2" placeholder="Groupes, consignes, points à surveiller">${esc(i.note)}</textarea></label>
-    <div class="row">${btn(`move:${sid}:${iid}:-1`, 'Monter', 'grow')}${btn(`move:${sid}:${iid}:1`, 'Descendre', 'grow')}${btn(`rm:${sid}:${iid}`, 'Retirer', 'grow danger')}</div>
+    <div class="row">${btn(`move:${sid}:${iid}:-1`, 'Monter', 'grow')}${btn(`move:${sid}:${iid}:1`, 'Descendre', 'grow')}${btn(`rm:${sid}:${iid}`, 'Supprimer', 'grow danger')}</div>
     ${b ? boardSvg(b) + LEGEND : ''}${x ? facts(x) + sections(x, 'h3') + btn('goto:#/exo/' + x.id, 'Ouvrir la fiche', 'wide') : ''}`);
   $('#sheet').oninput = e => { const f = e.target.dataset.i; if (f) { i[f] = e.target.value; persist(s); drawItems(s); } };
 }
@@ -422,7 +464,7 @@ const A = {
   item: itemSheet,
   min(sid, iid, d) { const s = getSession(sid), i = s.items.find(o => o.id === iid); i.min = Math.max(1, Math.min(180, i.min + +d)); $('#imin').textContent = i.min + ' min'; persist(s); drawItems(s); },
   move(sid, iid, d) { const s = getSession(sid), k = s.items.findIndex(o => o.id === iid), to = k + +d; if (to < 0 || to >= s.items.length) return; s.items.splice(to, 0, s.items.splice(k, 1)[0]); persist(s); drawItems(s); closeSheet(); },
-  rm(sid, iid) { const s = getSession(sid), k = s.items.findIndex(o => o.id === iid), [it] = s.items.splice(k, 1); persist(s); closeSheet(); render(); toast('Bloc retiré', () => { s.items.splice(k, 0, it); persist(s); render(); }); },
+  rm(sid, iid) { const s = getSession(sid), k = s.items.findIndex(o => o.id === iid), [it] = k < 0 ? [] : s.items.splice(k, 1); if (!it) return; persist(s); refresh(); toast('Bloc supprimé', () => { s.items.splice(k, 0, it); persist(s); refresh(); }); },
   dup(sid) { const s = getSession(sid); go('#/seance/' + store.newSession({ ...structuredClone(s), titre: s.titre ? s.titre + ' (copie)' : '', date: '' }).id); toast('Séance dupliquée'); },
   del(sid) { const k = S.seances.findIndex(s => s.id === sid), [s] = S.seances.splice(k, 1), run = S.run; if (run?.sid === sid) S.run = null; save(); go('#/seances', true); toast('Séance supprimée', () => { S.seances.push(s); S.run = run; save(); render(); }); },
   part(p) { F.part = p || ''; $$('.chips .chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.a === 'part:' + F.part)); rows(libSid); },
