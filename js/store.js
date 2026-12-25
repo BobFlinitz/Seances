@@ -40,7 +40,7 @@ const TEXTS = ['theme', 'joueurs', 'terrain', 'materiel', 'deroulement', 'varian
 export function cleanExercise(x) {
   if (!x || typeof x !== 'object') return null;
   const o = { id: /^u[\w-]{1,40}$/.test(str(x.id)) ? x.id : 'u' + uid(), perso: true, nom: str(x.nom, 120) || 'Exercice sans nom', part: 'EAJVR'.includes(x.part) && str(x.part).length === 1 ? x.part : 'A',
-    min: Math.round(num(x.min, 1, 180, 10)), age: [num(x.age?.[0], 5, 18, 8), num(x.age?.[1], 5, 18, 12)], maj: num(x.maj, 0, 9e15, Date.now()), source: str(x.source, 200) };
+    min: Math.round(num(x.min, 1, 180, 10)), age: [num(x.age?.[0], 5, 18, 8), num(x.age?.[1], 5, 18, 12)], maj: num(x.maj, 0, 9e15, Date.now()) };
   for (const k of TEXTS) o[k] = str(x[k]);
   o.skills = arr(x.skills, 9).map(v => str(v, 40)); o.gear = arr(x.gear, 12).map(v => str(v, 40));
   o.board = cleanBoard(x.board);
@@ -49,7 +49,7 @@ export function cleanExercise(x) {
 const cleanTableau = t => (t && typeof t === 'object' ? { id: id(t.id), nom: str(t.nom, 120), maj: num(t.maj, 0, 9e15, Date.now()), board: cleanBoard(t.board) || { o: 'p', bg: 'vide', e: [] } } : null);
 
 /* ---------- État ---------- */
-const blank = () => ({ seances: [], perso: [], tableaux: [], schemas: {}, favoris: [], run: null, theme: '', sauvegarde: 0 });
+const blank = () => ({ seances: [], perso: [], tableaux: [], schemas: {}, favoris: [], masques: [], run: null, theme: '', sauvegarde: 0 });
 export let S = blank();
 export let storageOk = true;
 
@@ -61,6 +61,7 @@ function cleanState(d) {
   o.tableaux = arr(d.tableaux, 2000).map(cleanTableau).filter(Boolean);
   if (d.schemas && typeof d.schemas === 'object') for (const [k, v] of Object.entries(d.schemas)) { const b = cleanBoard(v); if (BASE.has(k) && b) o.schemas[k] = b; }
   o.favoris = arr(d.favoris, 5000).map(v => str(v, 40));
+  o.masques = arr(d.masques, 5000).map(v => str(v, 40)).filter(v => BASE.has(v) || o.perso.some(x => x.id === v));
   o.theme = ['light', 'dark'].includes(d.theme) ? d.theme : '';
   o.sauvegarde = num(d.sauvegarde, 0, 9e15, 0);
   if (d.run && typeof d.run === 'object') o.run = { sid: str(d.run.sid, 40), i: num(d.run.i, 0, 99, 0), reste: num(d.run.reste, -864e5, 864e5, 0), fin: num(d.run.fin, 0, 9e15, 0), bip: !!d.run.bip };
@@ -75,7 +76,11 @@ export function save() {
 }
 
 /* ---------- Accès ---------- */
-export const allExercises = () => [...S.perso, ...EXERCISES];
+// Un exercice supprimé quitte la banque, mais sa fiche reste lisible dans les séances qui l'utilisent.
+export const allExercises = () => [...S.perso, ...EXERCISES].filter(x => !S.masques.includes(x.id));
+export const removedExercises = () => S.masques.map(getEx).filter(Boolean);
+export const isRemoved = i => S.masques.includes(i);
+export function setRemoved(i, on) { S.masques = S.masques.filter(m => m !== i); if (on) S.masques.push(i); save(); }
 export const getEx = i => BASE.get(i) || S.perso.find(x => x.id === i) || null;
 export const getSession = i => S.seances.find(s => s.id === i) || null;
 export function boardOf(x) {
@@ -148,6 +153,7 @@ export function restore(text) {
   }
   for (const [k, b] of Object.entries(n.schemas)) if (!S.schemas[k]) { S.schemas[k] = b; count++; }
   S.favoris = [...new Set([...S.favoris, ...n.favoris])];
+  S.masques = [...new Set([...S.masques, ...n.masques])];
   save();
   return count;
 }

@@ -1,6 +1,6 @@
 // Hors ligne : tous les fichiers de l'app sont mis en cache à l'installation.
 // VERSION et FILES sont écrits par tools/build.mjs.
-const VERSION = '1af8ced28b';
+const VERSION = '775fa38435';
 const FILES = ["./","index.html","manifest.webmanifest","css/app.css","js/app.js","js/board.js","js/store.js","js/data.js","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable.png"];
 const CACHE = 'seances-' + VERSION;
 

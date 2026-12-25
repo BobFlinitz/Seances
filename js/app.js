@@ -34,7 +34,7 @@ function rich(s) {
   return out;
 }
 const FIELDS = [['deroulement', 'Déroulement'], ['coaching', 'Coaching'], ['questions', 'Questions à poser'], ['variantes', 'Variantes'], ['facile', 'Plus facile'], ['dur', 'Plus dur'], ['regles', 'Règles'], ['attention', 'Attention']];
-const sections = (x, tag = 'h2') => FIELDS.filter(([k]) => x[k]).map(([k, l]) => `<section class="txt"><${tag}>${l}${k === 'variantes' && x.variantesAjoutees ? ' <small>ajoutées, hors source</small>' : ''}</${tag}>${rich(x[k])}</section>`).join('');
+const sections = (x, tag = 'h2') => FIELDS.filter(([k]) => x[k]).map(([k, l]) => `<section class="txt"><${tag}>${l}</${tag}>${rich(x[k])}</section>`).join('');
 const facts = x => `<dl class="facts">${[['joueurs', 'Joueurs'], ['terrain', 'Terrain'], ['materiel', 'Matériel']].filter(([k]) => x[k]).map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(x[k])}</dd></div>`).join('')}</dl>`;
 const LEGEND = '<p class="legend"><span><i class="lg p"></i>Passe ou tir</span><span><i class="lg d"></i>Conduite</span><span><i class="lg r"></i>Course</span></p>';
 
@@ -99,7 +99,7 @@ function vSessions() {
     ${next.length ? `<div class="stack">${next.map(card).join('')}</div>` : `<div class="empty"><p>${past.length ? 'Aucune séance à venir.' : 'Aucune séance pour l’instant.'}</p><p>Crée une séance vide ou pars d’un des modèles ci-dessous.</p></div>`}
     ${past.length ? `<h2 class="group">Passées</h2><div class="stack">${past.map(card).join('')}</div>` : ''}
     <h2 class="group">Modèles</h2>
-    <div class="stack">${TEMPLATES.map(t => { const s = { items: t.items.map(([ex, min]) => ({ ex, min })) }; return `<button type="button" class="card session" data-a="template:${t.id}"><strong>${esc(t.titre)}</strong>${timeline(s)}<span class="meta">${total(s)} min, ${t.joueurs} joueurs${t.cat ? `, catégorie ${t.cat}` : ''}</span><span class="src">${esc(t.source)}</span></button>`; }).join('')}</div>`;
+    <div class="stack">${TEMPLATES.map(t => { const s = { items: t.items.map(([ex, min]) => ({ ex, min })) }; return `<button type="button" class="card session" data-a="template:${t.id}"><strong>${esc(t.titre)}</strong>${timeline(s)}<span class="meta">${total(s)} min, ${t.joueurs} joueurs${t.cat ? `, catégorie ${t.cat}` : ''}</span></button>`; }).join('')}</div>`;
 }
 
 const balance = s => { const d = s.but - total(s); return d > 0 ? `encore ${d} min à remplir` : d < 0 ? `${-d} min de trop` : 'durée atteinte'; };
@@ -236,8 +236,8 @@ function vExercise(xid, sid) {
     <p class="exo-meta"><b>${x.min} min</b> ${x.age[0]} à ${x.age[1]} ans. ${esc(x.theme || x.skills.join(', '))}</p>
     ${b ? boardSvg(b) + LEGEND + (x.perso || S.schemas[xid] ? '' : '<p class="hint">Schéma proposé par l’app, à adapter à ton terrain.</p>') : ''}
     ${facts(x)}${sections(x)}
-    ${x.duree ? `<p class="hint">Durée indiquée : ${esc(x.duree)}. ` : '<p class="hint">'}${x.source ? `Source : ${esc(x.source)}` : ''}</p>
-    <div class="row wrap">${btn('goto:#/tableau/exo/' + xid, b ? 'Modifier le schéma' : 'Dessiner un schéma')}${S.schemas[xid] ? btn('resetd:' + xid, 'Schéma d’origine') : ''}${btn('copyx:' + xid, x.perso ? 'Dupliquer' : 'Copier et adapter')}${x.perso ? btn('goto:#/exoform/' + xid, 'Modifier la fiche') + btn('delx:' + xid, 'Supprimer', 'danger') : ''}</div>
+    ${x.duree ? `<p class="hint">Durée conseillée : ${esc(x.duree)}</p>` : ''}
+    <div class="row wrap">${btn('goto:#/tableau/exo/' + xid, b ? 'Modifier le schéma' : 'Dessiner un schéma')}${S.schemas[xid] ? btn('resetd:' + xid, 'Schéma d’origine') : ''}${btn('copyx:' + xid, x.perso ? 'Dupliquer' : 'Copier et adapter')}${x.perso ? btn('goto:#/exoform/' + xid, 'Modifier la fiche') : ''}${store.isRemoved(xid) ? btn('putx:' + xid, 'Remettre dans la banque') : btn('delx:' + xid, 'Supprimer', 'danger', 'trash')}</div>
     <div class="dock">${sid && getSession(sid) ? btn(`addback:${sid}:${xid}`, 'Ajouter à la séance', 'primary big', 'plus') : btn('addto:' + xid, 'Ajouter à une séance', 'primary big', 'plus')}</div>`;
 }
 function vExerciseForm(xid) {
@@ -397,13 +397,13 @@ async function vShared(code) {
 }
 function vMore() {
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  const n = S.seances.length + S.perso.length + S.tableaux.length;
+  const n = S.seances.length + S.perso.length + S.tableaux.length, gone = store.removedExercises().length;
   view.innerHTML = header('Plus') + `
     ${installed ? '' : '<section class="panel"><h2>Installer sur l’iPhone</h2><ol><li>Ouvre cette page dans Safari.</li><li>Touche le bouton Partager.</li><li>Choisis « Sur l’écran d’accueil ».</li></ol><p class="hint">Fais-le avant de créer tes séances : l’app installée garde ses propres données, séparées de Safari.</p></section>'}
     <section class="panel"><h2>Sauvegarde</h2><p>Tes données restent sur cet appareil. ${S.sauvegarde ? `Dernière sauvegarde : ${new Date(S.sauvegarde).toLocaleDateString('fr-CH')}.` : n ? 'Aucune sauvegarde pour l’instant.' : ''}</p><div class="row wrap">${btn('backup', 'Enregistrer une sauvegarde', 'primary')}<label class="btn"><span>Restaurer</span><input type="file" id="rest" accept=".json,application/json" class="vh"></label></div></section>
     <section class="panel"><h2>Séance reçue</h2><label class="block">Lien de partage<input id="lnk" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="Colle le lien ici"></label>${btn('paste', 'Ajouter une séance reçue')}</section>
     <section class="panel"><h2>Affichage</h2><div class="row" role="group" aria-label="Thème">${[['', 'Automatique'], ['light', 'Clair'], ['dark', 'Sombre']].map(([k, l]) => `<button type="button" class="chip" data-a="theme:${k}" aria-pressed="${S.theme === k}">${l}</button>`).join('')}</div></section>
-    <section class="panel"><h2>Sources</h2><p>${EXERCISES.length} exercices reformulés à partir de documents ASF / J+S, FIFA Training Centre et FFF District de l’Ain. La source figure sur chaque fiche.</p><p>Les valeurs suivies de « (estimation) » ne viennent pas de la source : ajuste-les sur le terrain. Les schémas ont été dessinés pour l’app.</p></section>`;
+    ${gone ? `<section class="panel"><h2>Exercices supprimés</h2><p>${plural(gone, 'exercice')} hors de la banque.</p><div class="row">${btn('gone', 'Voir et remettre')}</div></section>` : ''}`;
   view.onchange = async e => {
     if (e.target.id !== 'rest' || !e.target.files[0]) return;
     try { const c = store.restore(await e.target.files[0].text()); render(); toast(c ? `${plural(c, 'élément')} restauré${c > 1 ? 's' : ''}` : 'Tout était déjà à jour'); } catch { toast('Ce fichier n’est pas une sauvegarde de l’app.'); }
@@ -437,10 +437,13 @@ const A = {
   fav(id) { S.favoris = S.favoris.includes(id) ? S.favoris.filter(f => f !== id) : [...S.favoris, id]; save(); const on = S.favoris.includes(id), b = $('[data-a="fav:' + id + '"]'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); toast(on ? 'Ajouté aux favoris' : 'Retiré des favoris'); },
   copyx(id) {
     const x = getEx(id), join = (...p) => p.filter(Boolean).join('\n');
-    const n = store.cleanExercise({ ...x, id: '', nom: x.nom + ' (adapté)', maj: Date.now(), board: structuredClone(boardOf(x)), variantes: join(x.variantes, x.facile && 'Plus facile : ' + x.facile, x.dur && 'Plus dur : ' + x.dur), coaching: join(x.coaching, x.questions, x.attention && 'Attention : ' + x.attention, x.regles && 'Règles : ' + x.regles), source: x.perso ? x.source : 'Adapté de : ' + x.source });
+    const n = store.cleanExercise({ ...x, id: '', nom: x.nom + ' (adapté)', maj: Date.now(), board: structuredClone(boardOf(x)), variantes: join(x.variantes, x.facile && 'Plus facile : ' + x.facile, x.dur && 'Plus dur : ' + x.dur), coaching: join(x.coaching, x.questions, x.attention && 'Attention : ' + x.attention, x.regles && 'Règles : ' + x.regles) });
     S.perso.unshift(n); save(); go('#/exoform/' + n.id);
   },
-  delx(id) { const k = S.perso.findIndex(x => x.id === id), [x] = S.perso.splice(k, 1); save(); go('#/exos', true); toast('Exercice supprimé', () => { S.perso.splice(k, 0, x); save(); render(); }); },
+  delx(id) { store.setRemoved(id, true); back('#/exos'); toast('Exercice supprimé', () => { store.setRemoved(id, false); render(); }); },
+  putx(id) { store.setRemoved(id, false); render(); toast('Exercice remis dans la banque'); },
+  gone() { sheet('Exercices supprimés', `<div class="menu">${store.removedExercises().map(x => btn('ungone:' + x.id, 'Remettre « ' + esc(x.nom) + ' »', 'wide')).join('')}</div>`); },
+  ungone(id) { store.setRemoved(id, false); render(); if (store.removedExercises().length) A.gone(); toast('Exercice remis dans la banque'); },
   resetd(id) { const b = S.schemas[id]; delete S.schemas[id]; save(); render(); toast('Schéma d’origine remis', () => { S.schemas[id] = b; save(); render(); }); },
   tool: t => editor.setTool(t), edbg(k) { editor.background(k); editorMenu(); },
   async ed(k) {

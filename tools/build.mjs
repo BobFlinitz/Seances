@@ -74,7 +74,6 @@ for (const [id, nom, body] of blocks) {
   const hits = [...body.matchAll(KEY_RE)];
   hits.forEach((h, i) => {
     let v = tidy(body.slice(h.index + h[0].length, hits[i + 1]?.index ?? body.length));
-    if (h[2].includes('hors source')) x.variantesAjoutees = true;
     const k = KEYS[h[1]];
     x[k] = x[k] ? x[k] + '\n' + v : v;
   });
@@ -90,26 +89,29 @@ for (const [id, nom, body] of blocks) {
   const g = x.materiel || GEAR_DEFAULT[id] || '';
   x.gear = GEAR.filter(([, re]) => re.test(g)).map(s => s[0]);
   if (DIAGRAMS[id]) x.d = DIAGRAMS[id];
-  delete x.raw;
+  // Provenance et mentions « estimation » restent dans le fichier d'exercices, pas dans l'app.
+  delete x.raw; delete x.source;
+  for (const k of Object.keys(x)) if (typeof x[k] === 'string') x[k] = x[k].replace(/ ?\(estimation\)/g, '').trim();
   if (!x.deroulement) throw new Error('Déroulement manquant : ' + id);
   list.push(x);
 }
+for (const x of list) { const m = JSON.stringify(x).match(/FIFA|\bASF\b|\bSFV\b|\bFFF\b|J\+S|OFSPO|estimation|hors source|\bp\. ?\d/); if (m) throw new Error('Mention de source dans ' + x.id + ' : ' + m[0]); }
 const order = 'EAJVR';
 list.sort((a, b) => order.indexOf(a.part) - order.indexOf(b.part) || a.id.slice(1) - b.id.slice(1));
 const ids = new Set(list.map(x => x.id));
 for (const k of Object.keys(DIAGRAMS)) if (!ids.has(k)) throw new Error('Schéma sans exercice : ' + k);
 
 const TEMPLATES = [
-  { id: 'S1', titre: 'Se créer des occasions de but', cat: 'E', joueurs: 14, source: 'ASF/J+S, Théorie et pratique, p. 88-89', items: [
+  { id: 'S1', titre: 'Se créer des occasions de but', cat: 'E', joueurs: 14, items: [
     ['E2', 10], ['E3', 10, '3 voleurs qui attendent leur tour'],
     ['A6', 20, '3 min libres, puis travail de la largeur et de la profondeur, puis 3 min sans arrêt en comptant les buts'],
     ['V3', 20, 'Finir par une course par équipes de 3 sur 10 m'], ['J9', 20, '7 parties de 3 min'], ['R4', 10]] },
-  { id: 'S2', titre: 'Dribbler', cat: 'F', joueurs: 14, source: 'ASF/J+S, Théorie et pratique, p. 86-87', items: [
+  { id: 'S2', titre: 'Dribbler', cat: 'F', joueurs: 14, items: [
     ['E1', 20], ['A3', 20, '2 ateliers de 7, puis concours de 4 essais chacun'],
     ['E4', 20, '3 chasseurs, défi en moins de 2 min'], ['J1', 20, '7 parties de 3 min, avec 1 c 1 et 2 c 2 à côté'], ['R2', 10]] },
-  { id: 'S3', titre: 'La passe : jeu, technique, jeu', cat: '', joueurs: 12, source: 'Composée sur le modèle GAG du FIFA Training Centre', items: [
+  { id: 'S3', titre: 'La passe : jeu, technique, jeu', cat: '', joueurs: 12, items: [
     ['E12', 15], ['A24', 15], ['J11', 20], ['', 20, 'Rotation des postes', 'Match libre'], ['R3', 5]] },
-  { id: 'S4', titre: 'Quatre ateliers en rotation', cat: 'E', joueurs: 16, source: 'Composée sur le modèle de rotation FFF Ain, U11', items: [
+  { id: 'S4', titre: 'Quatre ateliers en rotation', cat: 'E', joueurs: 16, items: [
     ['V5', 10, 'Atelier A'], ['E16', 10, 'Atelier A'], ['E17', 10, 'Atelier B'], ['V9', 10, 'Atelier B'],
     ['A36', 20, 'Atelier C'], ['J12', 20, 'Atelier D, à 7 c 7']] },
 ];
